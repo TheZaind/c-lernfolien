@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapitel 2: Methoden & Konstruktoren</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <div class="stats" id="stats"></div>
+      <button class="header-btn" onclick="goToIndex()">← Zurück zum Index</button>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progress"></div>
+      <div class="progress-text" id="progress-text"></div>
+    </div>
+
+    <div class="slide-container">
+      
+      <!-- Slide 1: Intro -->
+      <div class="slide active">
+        <h2>⚙️ Methoden & Konstruktoren</h2>
+        <p>Objekte brauchen nicht nur Daten, sondern auch <strong>Verhalten</strong>! In diesem Kapitel lernst du, wie Objekte Aktionen ausführen.</p>
+        
+        <h3>In diesem Kapitel:</h3>
+        <ul>
+          <li>Was sind Methoden?</li>
+          <li>Parameter und Rückgabewerte</li>
+          <li>Konstruktoren - Objekte initialisieren</li>
+          <li>Parameterlose und parametrisierte Konstruktoren</li>
+          <li>Destruktoren verstehen</li>
+        </ul>
+      </div>
+
+      <!-- Slide 2: Was sind Methoden? -->
+      <div class="slide">
+        <h2>Was sind Methoden?</h2>
+        <p><strong>Methoden</strong> sind Funktionen innerhalb einer Klasse. Sie definieren das <strong>Verhalten</strong> von Objekten.</p>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Taschenrechner</span>
+{
+    <span class="comment">// Methode ohne Rückgabewert (void)</span>
+    <span class="keyword">public void</span> <span class="method">ZeigeWillkommen</span>()
+    {
+        Console.WriteLine(<span class="string">"Willkommen!"</span>);
+    }
+    
+    <span class="comment">// Methode mit Rückgabewert</span>
+    <span class="keyword">public int</span> <span class="method">Addiere</span>(<span class="keyword">int</span> a, <span class="keyword">int</span> b)
+    {
+        <span class="keyword">return</span> a + b;
+    }
+    
+    <span class="comment">// Methode mit Parameter</span>
+    <span class="keyword">public void</span> <span class="method">Quadriere</span>(<span class="keyword">int</span> zahl)
+    {
+        <span class="keyword">int</span> ergebnis = zahl * zahl;
+        Console.WriteLine(ergebnis);
+    }
+}
+        </div>
+      </div>
+
+      <!-- Slide 3: Demo - Methoden aufrufen -->
+      <div class="slide">
+        <h2>Demo: Methoden in Aktion</h2>
+        
+        <div class="demo-container">
+          <h4>🧮 Interaktiver Taschenrechner</h4>
+          <p>Teste verschiedene Methoden eines Taschenrechner-Objekts:</p>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+            <input type="number" id="zahl1" placeholder="Zahl 1" style="padding: 0.8rem; background: var(--bg-primary); color: white; border: 3px solid var(--accent-cyan); font-size: 1.1rem;">
+            <input type="number" id="zahl2" placeholder="Zahl 2" style="padding: 0.8rem; background: var(--bg-primary); color: white; border: 3px solid var(--accent-cyan); font-size: 1.1rem;">
+          </div>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="rechnerAddiere()">➕ Addiere()</button>
+            <button class="demo-btn" onclick="rechnerSubtrahiere()">➖ Subtrahiere()</button>
+            <button class="demo-btn" onclick="rechnerMultipliziere()">✖️ Multipliziere()</button>
+            <button class="demo-btn" onclick="rechnerQuadriere()">² Quadriere(zahl1)</button>
+          </div>
+          
+          <div class="demo-output" id="rechnerOutput">
+            Wähle eine Operation...
+          </div>
+        </div>
+
+        <script>
+          function rechnerAddiere() {
+            const a = parseFloat(document.getElementById('zahl1').value) || 0;
+            const b = parseFloat(document.getElementById('zahl2').value) || 0;
+            const ergebnis = a + b;
+            document.getElementById('rechnerOutput').innerHTML = `
+              <strong>Methode aufgerufen:</strong> Addiere(${a}, ${b})<br>
+              <strong>Rückgabewert:</strong> <span style="color: var(--accent-green); font-size: 1.5rem;">${ergebnis}</span>
+            `;
+            addPoints(3);
+          }
+
+          function rechnerSubtrahiere() {
+            const a = parseFloat(document.getElementById('zahl1').value) || 0;
+            const b = parseFloat(document.getElementById('zahl2').value) || 0;
+            const ergebnis = a - b;
+            document.getElementById('rechnerOutput').innerHTML = `
+              <strong>Methode aufgerufen:</strong> Subtrahiere(${a}, ${b})<br>
+              <strong>Rückgabewert:</strong> <span style="color: var(--accent-green); font-size: 1.5rem;">${ergebnis}</span>
+            `;
+            addPoints(3);
+          }
+
+          function rechnerMultipliziere() {
+            const a = parseFloat(document.getElementById('zahl1').value) || 0;
+            const b = parseFloat(document.getElementById('zahl2').value) || 0;
+            const ergebnis = a * b;
+            document.getElementById('rechnerOutput').innerHTML = `
+              <strong>Methode aufgerufen:</strong> Multipliziere(${a}, ${b})<br>
+              <strong>Rückgabewert:</strong> <span style="color: var(--accent-green); font-size: 1.5rem;">${ergebnis}</span>
+            `;
+            addPoints(3);
+          }
+
+          function rechnerQuadriere() {
+            const a = parseFloat(document.getElementById('zahl1').value) || 0;
+            const ergebnis = a * a;
+            document.getElementById('rechnerOutput').innerHTML = `
+              <strong>Methode aufgerufen:</strong> Quadriere(${a})<br>
+              <strong>Rückgabewert:</strong> <span style="color: var(--accent-green); font-size: 1.5rem;">${ergebnis}</span>
+            `;
+            addPoints(3);
+          }
+        </script>
+      </div>
+
+      <!-- Slide 4: Parameter und Rückgabewerte -->
+      <div class="slide">
+        <h2>Parameter & Rückgabewerte</h2>
+        
+        <h3>📥 Parameter (Input)</h3>
+        <p>Methoden können Werte als <strong>Parameter</strong> entgegennehmen:</p>
+        <div class="code-block">
+<span class="keyword">public void</span> <span class="method">Begrüße</span>(<span class="keyword">string</span> name, <span class="keyword">int</span> alter)
+{
+    Console.WriteLine(<span class="string">$"Hallo {name}, du bist {alter} Jahre alt!"</span>);
+}
+        </div>
+
+        <h3>📤 Rückgabewert (Output)</h3>
+        <p>Methoden können Werte <strong>zurückgeben</strong> mit <code>return</code>:</p>
+        <div class="code-block">
+<span class="keyword">public double</span> <span class="method">BerechneKreisFläche</span>(<span class="keyword">double</span> radius)
+{
+    <span class="keyword">double</span> fläche = Math.PI * radius * radius;
+    <span class="keyword">return</span> fläche; <span class="comment">// Wert zurückgeben</span>
+}
+        </div>
+
+        <h3>🔄 void = kein Rückgabewert</h3>
+        <div class="code-block">
+<span class="keyword">public void</span> <span class="method">DruckeText</span>(<span class="keyword">string</span> text)
+{
+    Console.WriteLine(text); <span class="comment">// Gibt nichts zurück</span>
+}
+        </div>
+      </div>
+
+      <!-- Slide 5: Quiz - Multiple Choice -->
+      <div class="slide">
+        <h2>Quiz: Methoden</h2>
+        
+        <div class="quiz-container">
+          <h3>❓ Frage</h3>
+          <p class="quiz-question">Was gibt diese Methode zurück?<br><br>
+            <code style="background: rgba(0,255,0,0.1); padding: 0.5rem;">public int Multipliziere(int a, int b) { return a * b; }</code>
+          </p>
+          
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              void (nichts)
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Ein string mit dem Ergebnis
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, true)" data-correct="true">
+              Einen int-Wert (das Produkt von a und b)
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Eine Liste von Zahlen
+            </div>
+          </div>
+          
+          <div id="quiz-feedback" class="quiz-feedback" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Konstruktoren -->
+      <div class="slide">
+        <h2>Konstruktoren</h2>
+        <p>Ein <strong>Konstruktor</strong> ist eine spezielle Methode, die <strong>beim Erstellen eines Objekts</strong> automatisch aufgerufen wird.</p>
+
+        <h3>🎯 Zweck:</h3>
+        <ul>
+          <li>Initialisierung von Attributen</li>
+          <li>Setup-Operationen durchführen</li>
+          <li>Objekt in einen gültigen Zustand versetzen</li>
+        </ul>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Person</span>
+{
+    <span class="keyword">public string</span> Name;
+    <span class="keyword">public int</span> Alter;
+    
+    <span class="comment">// Parameterloser Konstruktor</span>
+    <span class="keyword">public</span> <span class="method">Person</span>()
+    {
+        Name = <span class="string">"Unbekannt"</span>;
+        Alter = <span class="string">0</span>;
+    }
+    
+    <span class="comment">// Parametrisierter Konstruktor</span>
+    <span class="keyword">public</span> <span class="method">Person</span>(<span class="keyword">string</span> name, <span class="keyword">int</span> alter)
+    {
+        Name = name;
+        Alter = alter;
+    }
+}
+
+<span class="comment">// Verwendung:</span>
+<span class="type">Person</span> p1 = <span class="keyword">new</span> <span class="type">Person</span>(); <span class="comment">// Ruft ersten Konstruktor auf</span>
+<span class="type">Person</span> p2 = <span class="keyword">new</span> <span class="type">Person</span>(<span class="string">"Anna"</span>, <span class="string">25</span>); <span class="comment">// Ruft zweiten auf</span>
+        </div>
+      </div>
+
+      <!-- Slide 7: Demo - Konstruktoren -->
+      <div class="slide">
+        <h2>Demo: Konstruktoren visualisiert</h2>
+        
+        <div class="demo-container">
+          <h4>🏗️ Objekt-Konstruktion in Echtzeit</h4>
+          <p>Beobachte, wie Konstruktoren Objekte initialisieren:</p>
+          
+          <canvas id="constructorCanvas" class="demo-canvas"></canvas>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="demoDefaultConstructor()">
+              📦 new Person() - Default
+            </button>
+            <button class="demo-btn" onclick="demoParameterConstructor()">
+              📦 new Person(name, alter) - Parametrisiert
+            </button>
+            <button class="demo-btn" onclick="clearConstructorCanvas()">
+              🗑️ Löschen
+            </button>
+          </div>
+          
+          <div class="demo-output" id="constructorOutput">
+            Klicke auf einen Button, um einen Konstruktor aufzurufen...
+          </div>
+        </div>
+
+        <script>
+          const ctorCanvas = document.getElementById('constructorCanvas');
+          const ctorCtx = ctorCanvas ? ctorCanvas.getContext('2d') : null;
+          
+          if (ctorCanvas) {
+            ctorCanvas.width = ctorCanvas.offsetWidth;
+            ctorCanvas.height = 300;
+          }
+
+          let ctorObjects = [];
+
+          function demoDefaultConstructor() {
+            const obj = {
+              name: "Unbekannt",
+              alter: 0,
+              color: "#666",
+              type: "default"
+            };
+            ctorObjects.push(obj);
+            drawConstructorObjects();
+            document.getElementById('constructorOutput').innerHTML = `
+              <strong>Konstruktor aufgerufen:</strong> Person()<br>
+              <strong>Initialisiert mit:</strong> Name = "Unbekannt", Alter = 0<br>
+              <span style="color: var(--accent-yellow);">→ Default-Werte gesetzt!</span>
+            `;
+            addPoints(5, 'Konstruktor verwendet!');
+          }
+
+          function demoParameterConstructor() {
+            const names = ['Anna', 'Max', 'Lisa', 'Tom', 'Sara'];
+            const name = names[Math.floor(Math.random() * names.length)];
+            const alter = Math.floor(Math.random() * 50) + 18;
+            
+            const obj = {
+              name: name,
+              alter: alter,
+              color: "#00ffff",
+              type: "parametrized"
+            };
+            ctorObjects.push(obj);
+            drawConstructorObjects();
+            document.getElementById('constructorOutput').innerHTML = `
+              <strong>Konstruktor aufgerufen:</strong> Person("${name}", ${alter})<br>
+              <strong>Initialisiert mit:</strong> Name = "${name}", Alter = ${alter}<br>
+              <span style="color: var(--accent-cyan);">→ Werte aus Parametern übernommen!</span>
+            `;
+            addPoints(5, 'Parametrisierter Konstruktor!');
+          }
+
+          function clearConstructorCanvas() {
+            ctorObjects = [];
+            if (ctorCtx) {
+              ctorCtx.clearRect(0, 0, ctorCanvas.width, ctorCanvas.height);
+            }
+            document.getElementById('constructorOutput').textContent = 'Canvas geleert.';
+          }
+
+          function drawConstructorObjects() {
+            if (!ctorCtx) return;
+            ctorCtx.clearRect(0, 0, ctorCanvas.width, ctorCanvas.height);
+            
+            ctorObjects.forEach((obj, i) => {
+              const x = 50 + (i % 5) * 120;
+              const y = 50 + Math.floor(i / 5) * 100;
+              
+              // Draw person icon
+              ctorCtx.fillStyle = obj.color;
+              ctorCtx.beginPath();
+              ctorCtx.arc(x, y, 20, 0, Math.PI * 2);
+              ctorCtx.fill();
+              ctorCtx.fillRect(x - 15, y + 20, 30, 40);
+              
+              // Draw text
+              ctorCtx.fillStyle = '#ffffff';
+              ctorCtx.font = '12px Arial';
+              ctorCtx.fillText(obj.name, x - 25, y + 70);
+              ctorCtx.fillText(`${obj.alter}J`, x - 15, y + 85);
+            });
+          }
+        </script>
+      </div>
+
+      <!-- Slide 8: Konstruktor-Überladung -->
+      <div class="slide">
+        <h2>Konstruktor-Überladung</h2>
+        <p>Eine Klasse kann <strong>mehrere Konstruktoren</strong> haben (mit unterschiedlichen Parametern). Das nennt man <strong>Überladung</strong>.</p>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Rechteck</span>
+{
+    <span class="keyword">public double</span> Breite;
+    <span class="keyword">public double</span> Höhe;
+    
+    <span class="comment">// Konstruktor 1: Keine Parameter</span>
+    <span class="keyword">public</span> <span class="method">Rechteck</span>()
+    {
+        Breite = <span class="string">1.0</span>;
+        Höhe = <span class="string">1.0</span>;
+    }
+    
+    <span class="comment">// Konstruktor 2: Ein Parameter (Quadrat)</span>
+    <span class="keyword">public</span> <span class="method">Rechteck</span>(<span class="keyword">double</span> seite)
+    {
+        Breite = seite;
+        Höhe = seite;
+    }
+    
+    <span class="comment">// Konstruktor 3: Zwei Parameter</span>
+    <span class="keyword">public</span> <span class="method">Rechteck</span>(<span class="keyword">double</span> breite, <span class="keyword">double</span> höhe)
+    {
+        Breite = breite;
+        Höhe = höhe;
+    }
+}
+        </div>
+
+        <p>✨ C# wählt automatisch den passenden Konstruktor basierend auf den übergebenen Parametern!</p>
+      </div>
+
+      <!-- Slide 9: Quiz - Drag & Drop -->
+      <div class="slide">
+        <h2>Quiz: Konstruktoren zuordnen</h2>
+        
+        <div class="quiz-container">
+          <h3>🎯 Ordne die Aufrufe den Konstruktoren zu!</h3>
+          
+          <div class="drag-drop-container">
+            <div class="drag-items">
+              <div class="drag-item" data-value="default">Parameterloser Konstruktor</div>
+              <div class="drag-item" data-value="one">Ein-Parameter-Konstruktor</div>
+              <div class="drag-item" data-value="two">Zwei-Parameter-Konstruktor</div>
+            </div>
+            
+            <div class="drop-zones">
+              <div class="drop-zone" data-correct="default">
+                <code>new Rechteck()</code>
+              </div>
+              <div class="drop-zone" data-correct="one">
+                <code>new Rechteck(5.0)</code>
+              </div>
+              <div class="drop-zone" data-correct="two">
+                <code>new Rechteck(3.0, 7.0)</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          if (typeof initDragDrop === 'function') {
+            setTimeout(() => initDragDrop(), 100);
+          }
+        </script>
+      </div>
+
+      <!-- Slide 10: Destruktoren -->
+      <div class="slide">
+        <h2>Destruktoren</h2>
+        <p>Ein <strong>Destruktor</strong> wird aufgerufen, wenn ein Objekt zerstört wird (Garbage Collection). Er wird mit <code>~</code> (Tilde) gekennzeichnet.</p>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Datei</span>
+{
+    <span class="keyword">private string</span> pfad;
+    
+    <span class="comment">// Konstruktor</span>
+    <span class="keyword">public</span> <span class="method">Datei</span>(<span class="keyword">string</span> pfad)
+    {
+        <span class="keyword">this</span>.pfad = pfad;
+        Console.WriteLine(<span class="string">$"Datei {pfad} geöffnet"</span>);
+    }
+    
+    <span class="comment">// Destruktor</span>
+    ~<span class="method">Datei</span>()
+    {
+        Console.WriteLine(<span class="string">$"Datei {pfad} geschlossen"</span>);
+        <span class="comment">// Aufräumarbeiten (z.B. Ressourcen freigeben)</span>
+    }
+}
+        </div>
+
+        <h3>⚠️ Wichtig:</h3>
+        <ul>
+          <li>Destruktoren werden automatisch vom Garbage Collector aufgerufen</li>
+          <li>Zeitpunkt ist nicht vorhersagbar</li>
+          <li>In modernem C# selten nötig - besser: <code>IDisposable</code> Interface</li>
+          <li>Keine Parameter, kein Rückgabewert</li>
+        </ul>
+      </div>
+
+      <!-- Slide 11: Demo - Objekt-Lebenszyklus -->
+      <div class="slide">
+        <h2>Demo: Objekt-Lebenszyklus</h2>
+        
+        <div class="demo-container">
+          <h4>♻️ Von der Geburt bis zum Tod eines Objekts</h4>
+          <p>Verfolge den kompletten Lebenszyklus:</p>
+          
+          <div style="display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0;">
+            <div style="padding: 1rem; background: rgba(0,255,0,0.1); border: 3px solid var(--accent-green);">
+              <strong>1️⃣ Konstruktor:</strong> Objekt wird erstellt und initialisiert
+            </div>
+            <div style="padding: 1rem; background: rgba(0,255,255,0.1); border: 3px solid var(--accent-cyan);">
+              <strong>2️⃣ Verwendung:</strong> Methoden werden aufgerufen, Objekt wird verwendet
+            </div>
+            <div style="padding: 1rem; background: rgba(255,0,85,0.1); border: 3px solid var(--accent-red);">
+              <strong>3️⃣ Destruktor:</strong> Objekt wird vom GC aufgeräumt
+            </div>
+          </div>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="simulateLifecycle()">
+              ▶️ Lebenszyklus simulieren
+            </button>
+          </div>
+          
+          <div class="demo-output" id="lifecycleOutput">
+            Klicke auf "Simulieren", um den Lebenszyklus zu sehen...
+          </div>
+        </div>
+
+        <script>
+          function simulateLifecycle() {
+            const output = document.getElementById('lifecycleOutput');
+            let log = '';
+            
+            setTimeout(() => {
+              log += '🟢 <strong>Konstruktor aufgerufen:</strong> new Datei("test.txt")<br>';
+              log += '   → Datei test.txt geöffnet<br><br>';
+              output.innerHTML = log;
+            }, 200);
+            
+            setTimeout(() => {
+              log += '🔵 <strong>Methode aufgerufen:</strong> Lesen()<br>';
+              log += '   → Inhalt wird gelesen...<br><br>';
+              output.innerHTML = log;
+            }, 1200);
+            
+            setTimeout(() => {
+              log += '🔵 <strong>Methode aufgerufen:</strong> Schreiben("Hallo")<br>';
+              log += '   → Daten werden geschrieben...<br><br>';
+              output.innerHTML = log;
+            }, 2200);
+            
+            setTimeout(() => {
+              log += '🔴 <strong>Destruktor aufgerufen:</strong> ~Datei()<br>';
+              log += '   → Datei test.txt geschlossen<br>';
+              log += '   → Ressourcen freigegeben<br>';
+              output.innerHTML = log;
+              addPoints(8, 'Lebenszyklus verstanden!');
+            }, 3200);
+          }
+        </script>
+      </div>
+
+      <!-- Slide 12: Quiz - Lückentext -->
+      <div class="slide">
+        <h2>Quiz: Vervollständige den Code</h2>
+        
+        <div class="quiz-container">
+          <h3>✏️ Fülle die Lücken aus!</h3>
+          
+          <div class="gap-fill-text">
+            <pre style="background: var(--bg-primary); padding: 1.5rem; border: 3px solid var(--accent-yellow); font-size: 1.1rem; line-height: 2;">
+<span class="keyword">public class</span> <span class="type">Auto</span>
+{
+    <span class="keyword">public string</span> Marke;
+    
+    <span class="comment">// Konstruktor</span>
+    <span class="keyword">public</span> <input type="text" class="gap-input" id="gap1" placeholder="???" style="width: 80px;"> (<span class="keyword">string</span> marke)
+    {
+        <input type="text" class="gap-input" id="gap2" placeholder="???" style="width: 80px;">.Marke = marke;
+    }
+    
+    <span class="comment">// Destruktor</span>
+    <input type="text" class="gap-input" id="gap3" placeholder="?" style="width: 40px;"><span class="type">Auto</span>()
+    {
+        <span class="comment">// Aufräumen</span>
+    }
+}</pre>
+          </div>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="checkGapFill()">✓ Überprüfen</button>
+          </div>
+          
+          <div id="quiz-feedback" class="quiz-feedback" style="display: none;"></div>
+        </div>
+
+        <script>
+          function checkGapFill() {
+            const answer1 = document.getElementById('gap1').value.trim();
+            const answer2 = document.getElementById('gap2').value.trim();
+            const answer3 = document.getElementById('gap3').value.trim();
+            
+            let correct = 0;
+            const feedback = document.getElementById('quiz-feedback');
+            
+            if (answer1.toLowerCase() === 'auto') {
+              document.getElementById('gap1').classList.add('correct');
+              correct++;
+            } else {
+              document.getElementById('gap1').classList.add('wrong');
+            }
+            
+            if (answer2.toLowerCase() === 'this') {
+              document.getElementById('gap2').classList.add('correct');
+              correct++;
+            } else {
+              document.getElementById('gap2').classList.add('wrong');
+            }
+            
+            if (answer3 === '~') {
+              document.getElementById('gap3').classList.add('correct');
+              correct++;
+            } else {
+              document.getElementById('gap3').classList.add('wrong');
+            }
+            
+            feedback.style.display = 'block';
+            if (correct === 3) {
+              feedback.className = 'quiz-feedback correct';
+              feedback.textContent = '🎉 Perfekt! Alle Lücken richtig ausgefüllt!';
+              checkQuizAnswer(true, 20);
+            } else {
+              feedback.className = 'quiz-feedback wrong';
+              feedback.innerHTML = `${correct}/3 richtig. <br>Tipps: Konstruktor = Klassenname, this = aktuelles Objekt, Destruktor = ~`;
+              checkQuizAnswer(false);
+            }
+          }
+        </script>
+      </div>
+
+    </div>
+
+    <div class="nav-container">
+      <button class="nav-btn prev" onclick="prevSlide()">← Zurück</button>
+      <button class="nav-btn next" onclick="nextSlide()">Weiter →</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    const totalSlides = document.querySelectorAll('.slide').length;
+    
+    function setupChapter() {
+      currentSlide = 0;
+      initSlideNavigation(totalSlides);
+      init();
+    }
+
+    const originalNextSlide = nextSlide;
+    nextSlide = function() {
+      const slides = document.querySelectorAll('.slide');
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+        addPoints(5, 'Slide abgeschlossen');
+      } else {
+        completeChapter(2);
+        goToChapter('kapitel3.html');
+      }
+    };
+
+    setupChapter();
+  </script>
+</body>
+</html>

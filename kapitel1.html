@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapitel 1: Klassen & Objekte</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="stats" id="stats"></div>
+      <button class="header-btn" onclick="goToIndex()">← Zurück zum Index</button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progress"></div>
+      <div class="progress-text" id="progress-text"></div>
+    </div>
+
+    <!-- Slides Container -->
+    <div class="slide-container">
+      
+      <!-- Slide 1: Intro -->
+      <div class="slide active">
+        <h2>🧱 Klassen & Objekte</h2>
+        <p>Willkommen zum ersten Kapitel! Hier lernst du die Grundbausteine der objektorientierten Programmierung kennen.</p>
+        
+        <h3>Was dich erwartet:</h3>
+        <ul>
+          <li>Was sind Klassen und Objekte?</li>
+          <li>Wie definiert man Klassen in C#?</li>
+          <li>Attribute und Felder verstehen</li>
+          <li>Objekte instanziieren</li>
+          <li>Eigenschaften (Properties) nutzen</li>
+        </ul>
+
+        <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(0,255,255,0.1); border: 3px solid var(--accent-cyan);">
+          <strong>💡 Tipp:</strong> Interagiere mit allen Demos und Quiz-Fragen, um maximale Punkte zu sammeln!
+        </div>
+      </div>
+
+      <!-- Slide 2: Was ist eine Klasse? -->
+      <div class="slide">
+        <h2>Was ist eine Klasse?</h2>
+        <p>Eine <strong>Klasse</strong> ist wie ein <strong>Bauplan</strong> oder eine <strong>Schablone</strong> für Objekte. Sie definiert, welche Eigenschaften (Attribute) und Fähigkeiten (Methoden) ein Objekt haben wird.</p>
+
+        <h3>Analogie: 🏠 Hausplan</h3>
+        <ul>
+          <li><strong>Klasse</strong> = Bauplan des Hauses</li>
+          <li><strong>Objekt</strong> = Das tatsächlich gebaute Haus</li>
+          <li>Vom gleichen Bauplan können viele Häuser gebaut werden!</li>
+        </ul>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Haus</span>
+{
+    <span class="comment">// Das ist eine Klasse - ein Bauplan!</span>
+    <span class="keyword">public string</span> Farbe;
+    <span class="keyword">public int</span> Zimmeranzahl;
+    <span class="keyword">public double</span> Quadratmeter;
+}
+        </div>
+      </div>
+
+      <!-- Slide 3: Interaktive Demo - Klasse vs Objekt -->
+      <div class="slide">
+        <h2>Demo: Klasse vs. Objekt</h2>
+        
+        <div class="demo-container">
+          <h4>🎨 Erstelle Objekte aus einer Klasse!</h4>
+          <p>Klicke auf "Neues Auto erstellen", um ein Objekt zu instanziieren:</p>
+          
+          <canvas id="carCanvas" class="demo-canvas"></canvas>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="createCar()">🚗 Neues Auto erstellen</button>
+            <button class="demo-btn" onclick="clearCars()">🗑️ Alle löschen</button>
+          </div>
+          
+          <div class="demo-output" id="carOutput">
+            Noch keine Autos erstellt. Klasse "Auto" wartet darauf, Objekte zu erstellen!
+          </div>
+        </div>
+
+        <script>
+          const carCanvas = document.getElementById('carCanvas');
+          const carCtx = carCanvas ? carCanvas.getContext('2d') : null;
+          let cars = [];
+          
+          if (carCanvas) {
+            carCanvas.width = carCanvas.offsetWidth;
+            carCanvas.height = 300;
+          }
+
+          function createCar() {
+            const colors = ['#ff0055', '#00ffff', '#ffff00', '#00ff00', '#ff00ff'];
+            const car = {
+              x: Math.random() * (carCanvas.width - 80),
+              y: Math.random() * (carCanvas.height - 40),
+              color: colors[Math.floor(Math.random() * colors.length)],
+              marke: ['BMW', 'Audi', 'VW', 'Mercedes'][Math.floor(Math.random() * 4)]
+            };
+            cars.push(car);
+            drawCars();
+            updateCarOutput();
+            addPoints(3, 'Auto erstellt!');
+          }
+
+          function clearCars() {
+            cars = [];
+            if (carCtx) {
+              carCtx.clearRect(0, 0, carCanvas.width, carCanvas.height);
+            }
+            updateCarOutput();
+          }
+
+          function drawCars() {
+            if (!carCtx) return;
+            carCtx.clearRect(0, 0, carCanvas.width, carCanvas.height);
+            cars.forEach(car => {
+              // Car body
+              carCtx.fillStyle = car.color;
+              carCtx.fillRect(car.x, car.y, 80, 30);
+              // Wheels
+              carCtx.fillStyle = '#333';
+              carCtx.beginPath();
+              carCtx.arc(car.x + 20, car.y + 30, 8, 0, Math.PI * 2);
+              carCtx.arc(car.x + 60, car.y + 30, 8, 0, Math.PI * 2);
+              carCtx.fill();
+            });
+          }
+
+          function updateCarOutput() {
+            const output = document.getElementById('carOutput');
+            if (cars.length === 0) {
+              output.textContent = 'Noch keine Autos erstellt. Klasse "Auto" wartet darauf, Objekte zu erstellen!';
+            } else {
+              output.innerHTML = `
+                <strong>${cars.length} Auto-Objekt(e) erstellt!</strong><br>
+                ${cars.map((c, i) => `Auto ${i+1}: ${c.marke} (${c.color})`).join('<br>')}
+              `;
+            }
+          }
+        </script>
+      </div>
+
+      <!-- Slide 4: Attribute/Felder -->
+      <div class="slide">
+        <h2>Attribute (Felder)</h2>
+        <p><strong>Attribute</strong> (auch Felder genannt) sind <strong>Variablen innerhalb einer Klasse</strong>. Sie speichern den <strong>Zustand</strong> eines Objekts.</p>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Person</span>
+{
+    <span class="comment">// Attribute/Felder</span>
+    <span class="keyword">public string</span> name;
+    <span class="keyword">public int</span> alter;
+    <span class="keyword">public double</span> groesse;
+    <span class="keyword">public bool</span> istStudent;
+}
+        </div>
+
+        <h3>🎯 Wichtige Punkte:</h3>
+        <ul>
+          <li>Attribute definieren die <strong>Eigenschaften</strong> eines Objekts</li>
+          <li>Jedes Objekt hat seine <strong>eigenen Werte</strong> für diese Attribute</li>
+          <li>Datentypen: <code>int</code>, <code>string</code>, <code>double</code>, <code>bool</code>, etc.</li>
+        </ul>
+      </div>
+
+      <!-- Slide 5: Quiz - Multiple Choice -->
+      <div class="slide">
+        <h2>Quiz: Klassen verstehen</h2>
+        
+        <div class="quiz-container">
+          <h3>❓ Frage 1</h3>
+          <p class="quiz-question">Was ist eine Klasse in der objektorientierten Programmierung?</p>
+          
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Eine Variable, die Daten speichert
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, true)" data-correct="true">
+              Ein Bauplan/Template für Objekte
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Eine Funktion, die Code ausführt
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Ein Datentyp wie int oder string
+            </div>
+          </div>
+          
+          <div id="quiz-feedback" class="quiz-feedback" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Objekte erstellen -->
+      <div class="slide">
+        <h2>Objekte instanziieren</h2>
+        <p>Um ein <strong>Objekt</strong> zu erstellen, verwenden wir das <code class="keyword">new</code>-Keyword. Dieser Vorgang heißt <strong>Instanziierung</strong>.</p>
+
+        <div class="code-block">
+<span class="comment">// Klasse definieren</span>
+<span class="keyword">public class</span> <span class="type">Hund</span>
+{
+    <span class="keyword">public string</span> Name;
+    <span class="keyword">public int</span> Alter;
+    <span class="keyword">public string</span> Rasse;
+}
+
+<span class="comment">// Objekte erstellen (instanziieren)</span>
+<span class="type">Hund</span> hund1 = <span class="keyword">new</span> <span class="type">Hund</span>();
+hund1.Name = <span class="string">"Bello"</span>;
+hund1.Alter = <span class="string">3</span>;
+hund1.Rasse = <span class="string">"Golden Retriever"</span>;
+
+<span class="type">Hund</span> hund2 = <span class="keyword">new</span> <span class="type">Hund</span>();
+hund2.Name = <span class="string">"Rex"</span>;
+hund2.Alter = <span class="string">5</span>;
+hund2.Rasse = <span class="string">"Schäferhund"</span>;
+        </div>
+
+        <p>👉 <strong>hund1</strong> und <strong>hund2</strong> sind zwei separate Objekte der Klasse <strong>Hund</strong>!</p>
+      </div>
+
+      <!-- Slide 7: Interaktive Demo - Objektinstanziierung -->
+      <div class="slide">
+        <h2>Demo: Objekte instanziieren</h2>
+        
+        <div class="demo-container">
+          <h4>🐕 Erstelle Hunde-Objekte!</h4>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+            <div style="border: 3px solid var(--accent-cyan); padding: 1rem; background: var(--bg-secondary);">
+              <strong>Name:</strong>
+              <input type="text" id="hundName" placeholder="z.B. Bello" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem; background: var(--bg-primary); color: white; border: 2px solid var(--accent-cyan);">
+            </div>
+            <div style="border: 3px solid var(--accent-cyan); padding: 1rem; background: var(--bg-secondary);">
+              <strong>Alter:</strong>
+              <input type="number" id="hundAlter" placeholder="z.B. 3" min="0" max="20" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem; background: var(--bg-primary); color: white; border: 2px solid var(--accent-cyan);">
+            </div>
+            <div style="border: 3px solid var(--accent-cyan); padding: 1rem; background: var(--bg-secondary);">
+              <strong>Rasse:</strong>
+              <input type="text" id="hundRasse" placeholder="z.B. Beagle" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem; background: var(--bg-primary); color: white; border: 2px solid var(--accent-cyan);">
+            </div>
+          </div>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="instanziereHund()">✨ new Hund() - Objekt erstellen</button>
+          </div>
+          
+          <div class="demo-output" id="hundOutput">
+            Noch keine Hunde instanziiert...
+          </div>
+        </div>
+
+        <script>
+          let hundeListe = [];
+
+          function instanziereHund() {
+            const name = document.getElementById('hundName').value || 'Namenlos';
+            const alter = document.getElementById('hundAlter').value || 0;
+            const rasse = document.getElementById('hundRasse').value || 'Unbekannt';
+            
+            hundeListe.push({ name, alter, rasse });
+            
+            const output = document.getElementById('hundOutput');
+            output.innerHTML = `
+              <strong>Hund-Objekte erstellt: ${hundeListe.length}</strong><br><br>
+              ${hundeListe.map((h, i) => `
+                <div style="margin: 0.5rem 0; padding: 0.5rem; background: rgba(0,255,255,0.1);">
+                  hund${i+1}: Name="${h.name}", Alter=${h.alter}, Rasse="${h.rasse}"
+                </div>
+              `).join('')}
+            `;
+            
+            // Clear inputs
+            document.getElementById('hundName').value = '';
+            document.getElementById('hundAlter').value = '';
+            document.getElementById('hundRasse').value = '';
+            
+            addPoints(5, 'Objekt instanziiert!');
+          }
+        </script>
+      </div>
+
+      <!-- Slide 8: Properties (get/set) -->
+      <div class="slide">
+        <h2>Properties (Eigenschaften)</h2>
+        <p><strong>Properties</strong> sind eine elegantere Art, auf Attribute zuzugreifen. Sie verwenden <code>get</code> und <code>set</code> Accessoren.</p>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Bankkonto</span>
+{
+    <span class="comment">// Privates Feld</span>
+    <span class="keyword">private double</span> kontostand;
+    
+    <span class="comment">// Public Property mit get/set</span>
+    <span class="keyword">public double</span> Kontostand
+    {
+        <span class="keyword">get</span> { <span class="keyword">return</span> kontostand; }
+        <span class="keyword">set</span> 
+        { 
+            <span class="keyword">if</span> (value >= <span class="string">0</span>)
+                kontostand = value;
+        }
+    }
+    
+    <span class="comment">// Auto-Property (Kurzform)</span>
+    <span class="keyword">public string</span> Inhaber { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+}
+        </div>
+
+        <h3>Vorteile von Properties:</h3>
+        <ul>
+          <li>✅ Validierung möglich (z.B. keine negativen Werte)</li>
+          <li>✅ Berechnung "on-the-fly" möglich</li>
+          <li>✅ Kapselung und Kontrolle über Zugriff</li>
+        </ul>
+      </div>
+
+      <!-- Slide 9: Quiz - Drag & Drop -->
+      <div class="slide">
+        <h2>Quiz: Code-Zuordnung</h2>
+        
+        <div class="quiz-container">
+          <h3>🎯 Ordne die Code-Elemente richtig zu!</h3>
+          <p>Ziehe die Begriffe zu den passenden Code-Zeilen:</p>
+          
+          <div class="drag-drop-container">
+            <div class="drag-items">
+              <div class="drag-item" data-value="klasse">Klassen-Definition</div>
+              <div class="drag-item" data-value="attribut">Attribut/Feld</div>
+              <div class="drag-item" data-value="objekt">Objekt-Instanziierung</div>
+              <div class="drag-item" data-value="property">Property</div>
+            </div>
+            
+            <div class="drop-zones">
+              <div class="drop-zone" data-correct="klasse">
+                <code>public class Auto { }</code>
+              </div>
+              <div class="drop-zone" data-correct="attribut">
+                <code>public string farbe;</code>
+              </div>
+              <div class="drop-zone" data-correct="objekt">
+                <code>Auto meinAuto = new Auto();</code>
+              </div>
+              <div class="drop-zone" data-correct="property">
+                <code>public string Marke { get; set; }</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          if (typeof initDragDrop === 'function') {
+            setTimeout(() => initDragDrop(), 100);
+          }
+        </script>
+      </div>
+
+      <!-- Slide 10: Quiz - True/False -->
+      <div class="slide">
+        <h2>Quiz: Wahr oder Falsch?</h2>
+        
+        <div class="quiz-container">
+          <h3>✓ ✗ Stimmt diese Aussage?</h3>
+          <p class="quiz-question" style="font-size: 1.4rem; padding: 1.5rem; background: rgba(255,0,255,0.1); border: 3px solid var(--accent-magenta);">
+            "Von einer Klasse kann man nur ein einziges Objekt erstellen."
+          </p>
+          
+          <div class="true-false-buttons">
+            <button class="tf-btn true" onclick="handleTrueFalse(false); this.parentElement.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);">
+              ✓ WAHR
+            </button>
+            <button class="tf-btn false" onclick="handleTrueFalse(true); this.parentElement.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);">
+              ✗ FALSCH
+            </button>
+          </div>
+          
+          <div id="quiz-feedback" class="quiz-feedback" style="display: none; margin-top: 1.5rem;"></div>
+          
+          <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(0,255,255,0.1); border: 2px solid var(--accent-cyan); display: none;" id="explanation">
+            <strong>Erklärung:</strong> Von einer Klasse können beliebig viele Objekte erstellt werden! Die Klasse ist der Bauplan, Objekte sind die konkreten Instanzen.
+          </div>
+        </div>
+
+        <script>
+          const origHandleTF = handleTrueFalse;
+          handleTrueFalse = function(isCorrect) {
+            origHandleTF(isCorrect);
+            document.getElementById('explanation').style.display = 'block';
+          };
+        </script>
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-container">
+      <button class="nav-btn prev" onclick="prevSlide()">← Zurück</button>
+      <button class="nav-btn next" onclick="nextSlide()">Weiter →</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    // Chapter specific initialization
+    const totalSlides = document.querySelectorAll('.slide').length;
+    
+    function setupChapter() {
+      currentSlide = 0;
+      initSlideNavigation(totalSlides);
+      init();
+    }
+
+    // Override nextSlide for last slide
+    const originalNextSlide = nextSlide;
+    nextSlide = function() {
+      const slides = document.querySelectorAll('.slide');
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+        addPoints(5, 'Slide abgeschlossen');
+      } else {
+        // Complete chapter
+        completeChapter(1);
+        goToChapter('kapitel2.html');
+      }
+    };
+
+    setupChapter();
+  </script>
+</body>
+</html>

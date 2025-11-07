@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapitel 3: Zugriffskontrolle</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <div class="stats" id="stats"></div>
+      <button class="header-btn" onclick="goToIndex()">← Zurück zum Index</button>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progress"></div>
+      <div class="progress-text" id="progress-text"></div>
+    </div>
+
+    <div class="slide-container">
+      
+      <!-- Slide 1: Intro -->
+      <div class="slide active">
+        <h2>🔒 Zugriffskontrolle & Kapselung</h2>
+        <p>Lerne, wie du den Zugriff auf Klassen-Member kontrollierst und deine Daten schützt!</p>
+        
+        <h3>Themen:</h3>
+        <ul>
+          <li>Zugriffsmodifier: public, private, protected, internal</li>
+          <li>Kapselung (Encapsulation)</li>
+          <li>Properties mit get/set</li>
+          <li>Validierung und Datenschutz</li>
+        </ul>
+      </div>
+
+      <!-- Slide 2: Zugriffsmodifier Übersicht -->
+      <div class="slide">
+        <h2>Zugriffsmodifier in C#</h2>
+        <p>Zugriffsmodifier bestimmen, <strong>wer auf ein Klassen-Member zugreifen kann</strong>.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+          <div style="border: 4px solid var(--accent-green); padding: 1.5rem; background: rgba(0,255,0,0.05);">
+            <h3 style="color: var(--accent-green); margin-bottom: 0.5rem;">public</h3>
+            <p>Überall zugänglich - keine Einschränkungen</p>
+          </div>
+          
+          <div style="border: 4px solid var(--accent-red); padding: 1.5rem; background: rgba(255,0,85,0.05);">
+            <h3 style="color: var(--accent-red); margin-bottom: 0.5rem;">private</h3>
+            <p>Nur innerhalb der eigenen Klasse sichtbar</p>
+          </div>
+          
+          <div style="border: 4px solid var(--accent-yellow); padding: 1.5rem; background: rgba(255,255,0,0.05);">
+            <h3 style="color: var(--accent-yellow); margin-bottom: 0.5rem;">protected</h3>
+            <p>In eigener Klasse + abgeleiteten Klassen</p>
+          </div>
+          
+          <div style="border: 4px solid var(--accent-cyan); padding: 1.5rem; background: rgba(0,255,255,0.05);">
+            <h3 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">internal</h3>
+            <p>Innerhalb der gleichen Assembly</p>
+          </div>
+        </div>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Beispiel</span>
+{
+    <span class="keyword">public</span> <span class="keyword">int</span> öffentlich;      <span class="comment">// Von überall</span>
+    <span class="keyword">private</span> <span class="keyword">int</span> privat;        <span class="comment">// Nur in dieser Klasse</span>
+    <span class="keyword">protected</span> <span class="keyword">int</span> geschützt;   <span class="comment">// Diese + Kindklassen</span>
+    <span class="keyword">internal</span> <span class="keyword">int</span> intern;       <span class="comment">// Gleiche Assembly</span>
+}
+        </div>
+      </div>
+
+      <!-- Slide 3: Demo - Zugriffsmodifier -->
+      <div class="slide">
+        <h2>Demo: Zugriffskontrolle</h2>
+        
+        <div class="demo-container">
+          <h4>🔐 Teste Zugriffsmodifier!</h4>
+          <p>Versuche, auf verschiedene Member zuzugreifen:</p>
+          
+          <div style="background: var(--bg-primary); padding: 1.5rem; border: 3px solid var(--accent-cyan); margin: 1rem 0;">
+            <pre style="margin: 0; color: var(--text-secondary); line-height: 1.8;">
+<span class="keyword">class</span> <span class="type">Konto</span> {
+    <span class="keyword">public</span> <span class="keyword">string</span> Inhaber;     <span style="color: var(--accent-green);">✓ PUBLIC</span>
+    <span class="keyword">private</span> <span class="keyword">double</span> kontostand; <span style="color: var(--accent-red);">✗ PRIVATE</span>
+    <span class="keyword">protected</span> <span class="keyword">string</span> pin;      <span style="color: var(--accent-yellow);">⚠ PROTECTED</span>
+}
+
+<span class="type">Konto</span> konto = <span class="keyword">new</span> <span class="type">Konto</span>();</pre>
+          </div>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="tryAccessPublic()">Zugriff auf Inhaber (public)</button>
+            <button class="demo-btn" onclick="tryAccessPrivate()">Zugriff auf kontostand (private)</button>
+            <button class="demo-btn" onclick="tryAccessProtected()">Zugriff auf pin (protected)</button>
+          </div>
+          
+          <div class="demo-output" id="accessOutput">
+            Wähle einen Zugriff...
+          </div>
+        </div>
+
+        <script>
+          function tryAccessPublic() {
+            document.getElementById('accessOutput').innerHTML = `
+              <div style="color: var(--accent-green); font-weight: bold;">
+                ✅ ZUGRIFF ERLAUBT<br><br>
+                <code>konto.Inhaber = "Max Mustermann";</code><br><br>
+                Public Member sind von überall zugänglich!
+              </div>
+            `;
+            addPoints(5);
+          }
+
+          function tryAccessPrivate() {
+            document.getElementById('accessOutput').innerHTML = `
+              <div style="color: var(--accent-red); font-weight: bold;">
+                ❌ COMPILER-FEHLER!<br><br>
+                <code>konto.kontostand = 1000;</code><br><br>
+                <span style="color: white;">"'kontostand' ist aufgrund der Schutzstufe nicht zugänglich"</span><br><br>
+                Private Member sind nur innerhalb der Klasse sichtbar!
+              </div>
+            `;
+            addPoints(5);
+          }
+
+          function tryAccessProtected() {
+            document.getElementById('accessOutput').innerHTML = `
+              <div style="color: var(--accent-yellow); font-weight: bold;">
+                ⚠️ ZUGRIFF VERWEIGERT<br><br>
+                <code>konto.pin = "1234";</code><br><br>
+                <span style="color: white;">Protected Member sind nur in der Klasse selbst und in abgeleiteten Klassen zugänglich!</span>
+              </div>
+            `;
+            addPoints(5);
+          }
+        </script>
+      </div>
+
+      <!-- Slide 4: private Felder -->
+      <div class="slide">
+        <h2>🔐 Private Felder</h2>
+        <p><code>private</code> ist der <strong>restriktivste</strong> Modifier. Private Member sind nur innerhalb der Klasse sichtbar.</p>
+
+        <h3>Warum private?</h3>
+        <ul>
+          <li>🛡️ <strong>Datenschutz:</strong> Verhindert direkten Zugriff von außen</li>
+          <li>✅ <strong>Validierung:</strong> Werte können kontrolliert werden</li>
+          <li>🔄 <strong>Flexibilität:</strong> Interne Implementierung kann geändert werden</li>
+        </ul>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Bankkonto</span>
+{
+    <span class="comment">// Private Felder - von außen nicht zugänglich!</span>
+    <span class="keyword">private double</span> kontostand;
+    <span class="keyword">private string</span> pin;
+    
+    <span class="comment">// Public Methoden für kontrollierten Zugriff</span>
+    <span class="keyword">public void</span> <span class="method">Einzahlen</span>(<span class="keyword">double</span> betrag)
+    {
+        <span class="keyword">if</span> (betrag > <span class="string">0</span>)
+            kontostand += betrag;
+    }
+    
+    <span class="keyword">public bool</span> <span class="method">Abheben</span>(<span class="keyword">double</span> betrag, <span class="keyword">string</span> eingegebenePin)
+    {
+        <span class="keyword">if</span> (eingegebenePin == pin && betrag <= kontostand)
+        {
+            kontostand -= betrag;
+            <span class="keyword">return true</span>;
+        }
+        <span class="keyword">return false</span>;
+    }
+}
+        </div>
+      </div>
+
+      <!-- Slide 5: Quiz - Multiple Choice -->
+      <div class="slide">
+        <h2>Quiz: Zugriffsmodifier</h2>
+        
+        <div class="quiz-container">
+          <h3>❓ Frage</h3>
+          <p class="quiz-question">Welcher Zugriffsmodifier sollte für sensible Daten verwendet werden?</p>
+          
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              public - damit jeder darauf zugreifen kann
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, true)" data-correct="true">
+              private - um direkten Zugriff zu verhindern
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              internal - für Assembly-weiten Zugriff
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              protected - für Vererbung
+            </div>
+          </div>
+          
+          <div id="quiz-feedback" class="quiz-feedback" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Kapselung (Encapsulation) -->
+      <div class="slide">
+        <h2>📦 Kapselung</h2>
+        <p><strong>Kapselung</strong> ist ein Grundprinzip der OOP: Daten und Methoden werden in einer Einheit zusammengefasst und der Zugriff wird kontrolliert.</p>
+
+        <h3>Die drei Säulen der Kapselung:</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+          <div style="background: rgba(255,0,255,0.1); border: 3px solid var(--accent-magenta); padding: 1rem;">
+            <strong>1️⃣ Verstecken</strong><br>
+            Private Felder
+          </div>
+          <div style="background: rgba(0,255,255,0.1); border: 3px solid var(--accent-cyan); padding: 1rem;">
+            <strong>2️⃣ Kontrollieren</strong><br>
+            Public Methoden/Properties
+          </div>
+          <div style="background: rgba(0,255,0,0.1); border: 3px solid var(--accent-green); padding: 1rem;">
+            <strong>3️⃣ Schützen</strong><br>
+            Validierung & Logik
+          </div>
+        </div>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Person</span>
+{
+    <span class="comment">// 1. Versteckt: private Felder</span>
+    <span class="keyword">private int</span> alter;
+    
+    <span class="comment">// 2. Kontrolliert: public Property</span>
+    <span class="keyword">public int</span> Alter
+    {
+        <span class="keyword">get</span> { <span class="keyword">return</span> alter; }
+        <span class="keyword">set</span>
+        {
+            <span class="comment">// 3. Geschützt: Validierung!</span>
+            <span class="keyword">if</span> (value >= <span class="string">0</span> && value <= <span class="string">150</span>)
+                alter = value;
+            <span class="keyword">else</span>
+                <span class="keyword">throw new</span> ArgumentException(<span class="string">"Ungültiges Alter!"</span>);
+        }
+    }
+}
+        </div>
+      </div>
+
+      <!-- Slide 7: Properties im Detail -->
+      <div class="slide">
+        <h2>Properties (get / set)</h2>
+        <p><strong>Properties</strong> sind eine elegante Möglichkeit, kontrollierten Zugriff auf private Felder zu ermöglichen.</p>
+
+        <h3>Property-Syntax:</h3>
+        <div class="code-block">
+<span class="comment">// Langform mit Backing Field</span>
+<span class="keyword">private string</span> name;
+<span class="keyword">public string</span> Name
+{
+    <span class="keyword">get</span> { <span class="keyword">return</span> name; }
+    <span class="keyword">set</span> { name = value; }
+}
+
+<span class="comment">// Auto-Property (Kurzform)</span>
+<span class="keyword">public string</span> Email { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+
+<span class="comment">// Read-only Property</span>
+<span class="keyword">public string</span> ID { <span class="keyword">get</span>; }
+
+<span class="comment">// Property mit Logik</span>
+<span class="keyword">private double</span> preis;
+<span class="keyword">public double</span> Preis
+{
+    <span class="keyword">get</span> { <span class="keyword">return</span> preis; }
+    <span class="keyword">set</span>
+    {
+        <span class="keyword">if</span> (value >= <span class="string">0</span>)
+            preis = value;
+    }
+}
+        </div>
+
+        <p>💡 <code>value</code> ist ein impliziter Parameter im <code>set</code>-Accessor!</p>
+      </div>
+
+      <!-- Slide 8: Demo - Properties mit Validierung -->
+      <div class="slide">
+        <h2>Demo: Properties mit Validierung</h2>
+        
+        <div class="demo-container">
+          <h4>🎮 Interaktive Property-Validierung</h4>
+          <p>Versuche, ungültige Werte zu setzen:</p>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0;">
+            <div style="border: 3px solid var(--accent-cyan); padding: 1rem;">
+              <strong>Alter setzen (0-150):</strong>
+              <input type="number" id="alterInput" placeholder="z.B. 25" min="0" max="150" style="width: 100%; padding: 0.8rem; margin-top: 0.5rem; background: var(--bg-primary); color: white; border: 2px solid var(--accent-cyan); font-size: 1.1rem;">
+            </div>
+            <div style="border: 3px solid var(--accent-cyan); padding: 1rem;">
+              <strong>Kontostand setzen (≥0):</strong>
+              <input type="number" id="kontoInput" placeholder="z.B. 1000" min="0" style="width: 100%; padding: 0.8rem; margin-top: 0.5rem; background: var(--bg-primary); color: white; border: 2px solid var(--accent-cyan); font-size: 1.1rem;">
+            </div>
+          </div>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="setAlter()">Alter setzen</button>
+            <button class="demo-btn" onclick="setKontostand()">Kontostand setzen</button>
+          </div>
+          
+          <div class="demo-output" id="propertyOutput">
+            Gib Werte ein und teste die Validierung...
+          </div>
+        </div>
+
+        <script>
+          function setAlter() {
+            const alter = parseInt(document.getElementById('alterInput').value);
+            const output = document.getElementById('propertyOutput');
+            
+            if (isNaN(alter)) {
+              output.innerHTML = `<span style="color: var(--accent-red);">❌ Bitte eine Zahl eingeben!</span>`;
+              return;
+            }
+            
+            if (alter >= 0 && alter <= 150) {
+              output.innerHTML = `
+                <span style="color: var(--accent-green); font-weight: bold;">✅ VALIDIERUNG ERFOLGREICH</span><br><br>
+                <code>person.Alter = ${alter};</code><br>
+                <span style="color: var(--text-secondary);">→ Wert wurde akzeptiert und gesetzt!</span>
+              `;
+              addPoints(5, 'Gültiger Wert!');
+            } else {
+              output.innerHTML = `
+                <span style="color: var(--accent-red); font-weight: bold;">❌ VALIDIERUNG FEHLGESCHLAGEN</span><br><br>
+                <code>person.Alter = ${alter};</code><br>
+                <span style="color: var(--text-secondary);">→ ArgumentException: "Ungültiges Alter!"<br>
+                (Alter muss zwischen 0 und 150 liegen)</span>
+              `;
+              addPoints(3, 'Validierung getestet!');
+            }
+          }
+
+          function setKontostand() {
+            const kontostand = parseFloat(document.getElementById('kontoInput').value);
+            const output = document.getElementById('propertyOutput');
+            
+            if (isNaN(kontostand)) {
+              output.innerHTML = `<span style="color: var(--accent-red);">❌ Bitte eine Zahl eingeben!</span>`;
+              return;
+            }
+            
+            if (kontostand >= 0) {
+              output.innerHTML = `
+                <span style="color: var(--accent-green); font-weight: bold;">✅ VALIDIERUNG ERFOLGREICH</span><br><br>
+                <code>konto.Kontostand = ${kontostand};</code><br>
+                <span style="color: var(--text-secondary);">→ Wert wurde akzeptiert! Kontostand kann nicht negativ sein.</span>
+              `;
+              addPoints(5, 'Gültiger Wert!');
+            } else {
+              output.innerHTML = `
+                <span style="color: var(--accent-red); font-weight: bold;">❌ VALIDIERUNG FEHLGESCHLAGEN</span><br><br>
+                <code>konto.Kontostand = ${kontostand};</code><br>
+                <span style="color: var(--text-secondary);">→ Negative Werte sind nicht erlaubt!<br>
+                Der Setter hat den Wert blockiert.</span>
+              `;
+              addPoints(3, 'Validierung getestet!');
+            }
+          }
+        </script>
+      </div>
+
+      <!-- Slide 9: Quiz - Matching -->
+      <div class="slide">
+        <h2>Quiz: Property-Arten</h2>
+        
+        <div class="quiz-container">
+          <h3>🔗 Verbinde die Beschreibungen!</h3>
+          
+          <div class="drag-drop-container">
+            <div class="drag-items">
+              <div class="drag-item" data-value="auto">Auto-Property</div>
+              <div class="drag-item" data-value="readonly">Read-only Property</div>
+              <div class="drag-item" data-value="validated">Property mit Validierung</div>
+            </div>
+            
+            <div class="drop-zones">
+              <div class="drop-zone" data-correct="auto">
+                <code>public string Name { get; set; }</code>
+              </div>
+              <div class="drop-zone" data-correct="readonly">
+                <code>public int ID { get; }</code>
+              </div>
+              <div class="drop-zone" data-correct="validated">
+                <code>set { if(value > 0) ... }</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          if (typeof initDragDrop === 'function') {
+            setTimeout(() => initDragDrop(), 100);
+          }
+        </script>
+      </div>
+
+      <!-- Slide 10: Zusammenfassung & Quiz -->
+      <div class="slide">
+        <h2>🎓 Zusammenfassung</h2>
+        
+        <div style="background: rgba(0,255,255,0.1); border: 4px solid var(--accent-cyan); padding: 2rem; margin: 1.5rem 0;">
+          <h3 style="color: var(--accent-cyan); margin-bottom: 1rem;">Key Takeaways:</h3>
+          <ul style="font-size: 1.1rem; line-height: 2;">
+            <li><strong>public:</strong> Überall zugänglich ✅</li>
+            <li><strong>private:</strong> Nur in eigener Klasse 🔒</li>
+            <li><strong>protected:</strong> Eigene + abgeleitete Klassen 👨‍👩‍👧</li>
+            <li><strong>internal:</strong> Innerhalb der Assembly 📦</li>
+            <li><strong>Kapselung:</strong> Daten verstecken + kontrollieren 🛡️</li>
+            <li><strong>Properties:</strong> Eleganter Zugriff mit get/set 🎯</li>
+          </ul>
+        </div>
+
+        <div class="quiz-container">
+          <h3>🏁 Abschluss-Quiz</h3>
+          <p class="quiz-question">Was ist der Hauptvorteil von Kapselung?</p>
+          
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Code läuft schneller
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, true)" data-correct="true">
+              Datenintegrität wird geschützt durch Validierung
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Weniger Code schreiben
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Mehr Speicherplatz sparen
+            </div>
+          </div>
+          
+          <div id="quiz-feedback" class="quiz-feedback" style="display: none;"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nav-container">
+      <button class="nav-btn prev" onclick="prevSlide()">← Zurück</button>
+      <button class="nav-btn next" onclick="nextSlide()">Weiter →</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    const totalSlides = document.querySelectorAll('.slide').length;
+    
+    function setupChapter() {
+      currentSlide = 0;
+      initSlideNavigation(totalSlides);
+      init();
+    }
+
+    const originalNextSlide = nextSlide;
+    nextSlide = function() {
+      const slides = document.querySelectorAll('.slide');
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+        addPoints(5, 'Slide abgeschlossen');
+      } else {
+        completeChapter(3);
+        goToChapter('kapitel4.html');
+      }
+    };
+
+    setupChapter();
+  </script>
+</body>
+</html>

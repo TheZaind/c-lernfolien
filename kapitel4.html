@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapitel 4: Statische Mitglieder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <div class="stats" id="stats"></div>
+      <button class="header-btn" onclick="goToIndex()">← Zurück zum Index</button>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progress"></div>
+      <div class="progress-text" id="progress-text"></div>
+    </div>
+
+    <div class="slide-container">
+      
+      <!-- Slide 1: Intro -->
+      <div class="slide active">
+        <h2>⚡ Statische Mitglieder</h2>
+        <p>Entdecke <code>static</code>, <code>this</code> und <code>base</code> - wichtige Keywords für fortgeschrittene OOP!</p>
+        
+        <h3>Kapitel-Inhalte:</h3>
+        <ul>
+          <li>Was bedeutet <code>static</code>?</li>
+          <li>Statische Felder und Methoden</li>
+          <li>Das <code>this</code>-Keyword</li>
+          <li>Das <code>base</code>-Keyword</li>
+          <li>Wann static verwenden?</li>
+        </ul>
+      </div>
+
+      <!-- Slide 2: Was ist static? -->
+      <div class="slide">
+        <h2>Was ist "static"?</h2>
+        <p><strong>Static-Member</strong> gehören zur <strong>Klasse selbst</strong>, nicht zu einzelnen Objekten!</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+          <div style="border: 4px solid var(--accent-cyan); padding: 1.5rem; background: rgba(0,255,255,0.05);">
+            <h3 style="color: var(--accent-cyan);">Instanz-Member</h3>
+            <ul>
+              <li>Jedes Objekt hat eigene Kopie</li>
+              <li>Zugriff via Objekt: <code>obj.member</code></li>
+              <li>Verschiedene Werte pro Objekt</li>
+            </ul>
+          </div>
+          
+          <div style="border: 4px solid var(--accent-magenta); padding: 1.5rem; background: rgba(255,0,255,0.05);">
+            <h3 style="color: var(--accent-magenta);">Static-Member</h3>
+            <ul>
+              <li>Existiert nur einmal für die Klasse</li>
+              <li>Zugriff via Klasse: <code>Klasse.member</code></li>
+              <li>Gleicher Wert für alle</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Bankkonto</span>
+{
+    <span class="comment">// Instanz-Feld (jedes Objekt hat eigenen Wert)</span>
+    <span class="keyword">public double</span> kontostand;
+    
+    <span class="comment">// Static-Feld (geteilt von allen Objekten)</span>
+    <span class="keyword">public static int</span> anzahlKonten = <span class="string">0</span>;
+    
+    <span class="keyword">public</span> Bankkonto()
+    {
+        anzahlKonten++; <span class="comment">// Zählt alle erstellten Konten</span>
+    }
+}
+        </div>
+      </div>
+
+      <!-- Slide 3: Demo - Static vs Instanz -->
+      <div class="slide">
+        <h2>Demo: Static vs. Instanz-Member</h2>
+        
+        <div class="demo-container">
+          <h4>🏦 Bankkonto-Beispiel</h4>
+          <p>Erstelle mehrere Konten und beobachte den static Counter:</p>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="erstelleKonto()">🏦 Neues Konto erstellen</button>
+            <button class="demo-btn" onclick="resetKonten()">🔄 Zurücksetzen</button>
+          </div>
+          
+          <canvas id="staticCanvas" class="demo-canvas"></canvas>
+          
+          <div class="demo-output" id="staticOutput">
+            <strong>Bankkonto.anzahlKonten</strong> (static): <span style="color: var(--accent-magenta); font-size: 1.5rem;">0</span><br>
+            Erstelle Konten, um den static Counter zu erhöhen!
+          </div>
+        </div>
+
+        <script>
+          let kontoCounter = 0;
+          let kontoVisuals = [];
+          const staticCanvas = document.getElementById('staticCanvas');
+          const staticCtx = staticCanvas ? staticCanvas.getContext('2d') : null;
+          
+          if (staticCanvas) {
+            staticCanvas.width = staticCanvas.offsetWidth;
+            staticCanvas.height = 300;
+          }
+
+          function erstelleKonto() {
+            kontoCounter++;
+            const saldo = Math.floor(Math.random() * 5000) + 500;
+            kontoVisuals.push({
+              id: kontoCounter,
+              saldo: saldo,
+              x: 50 + (kontoVisuals.length % 6) * 100,
+              y: 50 + Math.floor(kontoVisuals.length / 6) * 80
+            });
+            
+            drawKonten();
+            updateStaticOutput();
+            addPoints(5, 'Konto erstellt!');
+          }
+
+          function resetKonten() {
+            kontoCounter = 0;
+            kontoVisuals = [];
+            if (staticCtx) {
+              staticCtx.clearRect(0, 0, staticCanvas.width, staticCanvas.height);
+            }
+            updateStaticOutput();
+          }
+
+          function drawKonten() {
+            if (!staticCtx) return;
+            staticCtx.clearRect(0, 0, staticCanvas.width, staticCanvas.height);
+            
+            kontoVisuals.forEach(konto => {
+              // Bank icon
+              staticCtx.fillStyle = '#00ffff';
+              staticCtx.fillRect(konto.x, konto.y, 60, 40);
+              staticCtx.fillStyle = '#0a0a0a';
+              staticCtx.font = 'bold 12px Arial';
+              staticCtx.fillText(`#${konto.id}`, konto.x + 15, konto.y + 20);
+              staticCtx.fillStyle = '#ffffff';
+              staticCtx.font = '10px Arial';
+              staticCtx.fillText(`${konto.saldo}€`, konto.x + 5, konto.y + 35);
+            });
+          }
+
+          function updateStaticOutput() {
+            document.getElementById('staticOutput').innerHTML = `
+              <strong style="color: var(--accent-magenta);">Bankkonto.anzahlKonten</strong> (static): 
+              <span style="color: var(--accent-magenta); font-size: 2rem; font-weight: bold;">${kontoCounter}</span><br><br>
+              <div style="margin-top: 1rem; padding: 1rem; background: rgba(255,0,255,0.1); border: 2px solid var(--accent-magenta);">
+                💡 Der static Counter wird von <strong>allen</strong> Konto-Objekten geteilt!<br>
+                Jedes neue Konto erhöht denselben Counter.
+              </div>
+            `;
+          }
+        </script>
+      </div>
+
+      <!-- Slide 4: Static Methoden -->
+      <div class="slide">
+        <h2>Static Methoden</h2>
+        <p>Static Methoden können <strong>ohne Objektinstanz</strong> aufgerufen werden und haben <strong>keinen Zugriff</strong> auf Instanz-Member.</p>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Mathematik</span>
+{
+    <span class="comment">// Static Methode - kein Objekt nötig!</span>
+    <span class="keyword">public static double</span> <span class="method">Quadriere</span>(<span class="keyword">double</span> zahl)
+    {
+        <span class="keyword">return</span> zahl * zahl;
+    }
+    
+    <span class="keyword">public static int</span> <span class="method">Maximum</span>(<span class="keyword">int</span> a, <span class="keyword">int</span> b)
+    {
+        <span class="keyword">return</span> a > b ? a : b;
+    }
+}
+
+<span class="comment">// Verwendung: Direkt über Klassennamen!</span>
+<span class="keyword">double</span> ergebnis = <span class="type">Mathematik</span>.Quadriere(<span class="string">5</span>); <span class="comment">// 25</span>
+<span class="keyword">int</span> max = <span class="type">Mathematik</span>.Maximum(<span class="string">10</span>, <span class="string">20</span>);  <span class="comment">// 20</span>
+
+<span class="comment">// Bekannte Beispiele aus C#:</span>
+<span class="type">Math</span>.Sqrt(<span class="string">16</span>);          <span class="comment">// Math ist eine static Klasse</span>
+<span class="type">Console</span>.WriteLine();    <span class="comment">// Console.WriteLine ist static</span>
+        </div>
+
+        <h3>⚠️ Wichtig:</h3>
+        <ul>
+          <li>Static Methoden können nicht auf <code>this</code> zugreifen</li>
+          <li>Können nur auf andere static Member zugreifen</li>
+          <li>Perfekt für Utility-Funktionen!</li>
+        </ul>
+      </div>
+
+      <!-- Slide 5: Quiz - Static -->
+      <div class="slide">
+        <h2>Quiz: Static verstehen</h2>
+        
+        <div class="quiz-container">
+          <h3>❓ Frage</h3>
+          <p class="quiz-question">Wie greift man auf eine static Methode zu?</p>
+          
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Über eine Objektinstanz: obj.Methode()
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, true)" data-correct="true">
+              Über den Klassennamen: Klasse.Methode()
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Über das this-Keyword: this.Methode()
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Static Methoden können nicht aufgerufen werden
+            </div>
+          </div>
+          
+          <div id="quiz-feedback" class="quiz-feedback" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Das this-Keyword -->
+      <div class="slide">
+        <h2>Das this-Keyword</h2>
+        <p><code>this</code> ist eine Referenz auf die <strong>aktuelle Instanz</strong> einer Klasse.</p>
+
+        <h3>Verwendungszwecke:</h3>
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Person</span>
+{
+    <span class="keyword">private string</span> name;
+    
+    <span class="comment">// 1. Parameter von Feld unterscheiden</span>
+    <span class="keyword">public</span> <span class="method">Person</span>(<span class="keyword">string</span> name)
+    {
+        <span class="keyword">this</span>.name = name; <span class="comment">// this.name = Feld, name = Parameter</span>
+    }
+    
+    <span class="comment">// 2. Methoden der gleichen Klasse aufrufen</span>
+    <span class="keyword">public void</span> <span class="method">Initialisiere</span>()
+    {
+        <span class="keyword">this</span>.SetzeStandardwerte();
+    }
+    
+    <span class="keyword">private void</span> <span class="method">SetzeStandardwerte</span>()
+    {
+        <span class="keyword">this</span>.name = <span class="string">"Unbekannt"</span>;
+    }
+    
+    <span class="comment">// 3. Aktuelles Objekt zurückgeben (Method Chaining)</span>
+    <span class="keyword">public</span> <span class="type">Person</span> <span class="method">SetzeName</span>(<span class="keyword">string</span> name)
+    {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">return this</span>; <span class="comment">// Fluent API!</span>
+    }
+}
+        </div>
+
+        <p>💡 <code>this</code> kann weggelassen werden, wenn keine Namenskonflikte bestehen!</p>
+      </div>
+
+      <!-- Slide 7: Demo - this-Keyword -->
+      <div class="slide">
+        <h2>Demo: this-Keyword in Aktion</h2>
+        
+        <div class="demo-container">
+          <h4>🎯 Parameter vs. Feld</h4>
+          <p>Beobachte, wie <code>this</code> zwischen lokalen Parametern und Feldern unterscheidet:</p>
+          
+          <div style="background: var(--bg-primary); border: 3px solid var(--accent-cyan); padding: 1.5rem; margin: 1.5rem 0;">
+            <pre style="margin: 0; line-height: 1.8;">
+<span class="keyword">class</span> <span class="type">Auto</span> {
+    <span class="keyword">string</span> marke; <span class="comment">// Feld</span>
+    
+    <span class="keyword">void</span> SetzeMarke(<span class="keyword">string</span> marke) { <span class="comment">// Parameter</span>
+        <span style="color: var(--accent-yellow);">this</span>.marke = marke;
+        <span class="comment">// ↑ Feld    ↑ Parameter</span>
+    }
+}</pre>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div style="border: 3px solid var(--accent-green); padding: 1rem; background: rgba(0,255,0,0.05);">
+              <strong style="color: var(--accent-green);">✅ MIT this</strong>
+              <pre style="margin-top: 0.5rem;">this.marke = marke;</pre>
+              <p style="margin-top: 0.5rem;">Eindeutig! Feld wird korrekt gesetzt.</p>
+            </div>
+            <div style="border: 3px solid var(--accent-red); padding: 1rem; background: rgba(255,0,85,0.05);">
+              <strong style="color: var(--accent-red);">❌ OHNE this</strong>
+              <pre style="margin-top: 0.5rem;">marke = marke;</pre>
+              <p style="margin-top: 0.5rem;">Zweideutig! Welches marke?</p>
+            </div>
+          </div>
+          
+          <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(255,255,0,0.1); border: 3px solid var(--accent-yellow);">
+            <strong>💡 Best Practice:</strong> Verwende <code>this</code> in Konstruktoren und Settern, wenn Parameter und Felder denselben Namen haben!
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 8: Das base-Keyword -->
+      <div class="slide">
+        <h2>Das base-Keyword</h2>
+        <p><code>base</code> greift auf Member der <strong>Basisklasse</strong> (Elternklasse) zu. Wichtig für Vererbung!</p>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Tier</span>
+{
+    <span class="keyword">public string</span> Name;
+    
+    <span class="keyword">public</span> <span class="method">Tier</span>(<span class="keyword">string</span> name)
+    {
+        Name = name;
+    }
+    
+    <span class="keyword">public virtual void</span> <span class="method">MacheGeräusch</span>()
+    {
+        Console.WriteLine(<span class="string">"..."</span>);
+    }
+}
+
+<span class="keyword">public class</span> <span class="type">Hund</span> : <span class="type">Tier</span>
+{
+    <span class="keyword">public</span> <span class="method">Hund</span>(<span class="keyword">string</span> name) : <span class="keyword">base</span>(name) <span class="comment">// Basis-Konstruktor!</span>
+    {
+        <span class="comment">// Zusätzliche Hund-Initialisierung</span>
+    }
+    
+    <span class="keyword">public override void</span> <span class="method">MacheGeräusch</span>()
+    {
+        <span class="keyword">base</span>.MacheGeräusch(); <span class="comment">// Ruft Tier.MacheGeräusch() auf</span>
+        Console.WriteLine(<span class="string">"Wuff!"</span>);
+    }
+}
+        </div>
+
+        <h3>Verwendung:</h3>
+        <ul>
+          <li><code>base()</code> - Basis-Konstruktor aufrufen</li>
+          <li><code>base.Methode()</code> - Basis-Methode aufrufen</li>
+          <li><code>base.Eigenschaft</code> - Basis-Eigenschaft zugreifen</li>
+        </ul>
+      </div>
+
+      <!-- Slide 9: Quiz - True/False -->
+      <div class="slide">
+        <h2>Quiz: this vs. base</h2>
+        
+        <div class="quiz-container">
+          <h3>✓ ✗ Wahr oder Falsch?</h3>
+          <p class="quiz-question" style="font-size: 1.3rem; padding: 1.5rem; background: rgba(0,255,255,0.1); border: 3px solid var(--accent-cyan);">
+            "<code>this</code> greift auf die aktuelle Instanz zu, während <code>base</code> auf die Basisklasse zugreift."
+          </p>
+          
+          <div class="true-false-buttons">
+            <button class="tf-btn true" onclick="handleTrueFalse(true); this.parentElement.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);">
+              ✓ WAHR
+            </button>
+            <button class="tf-btn false" onclick="handleTrueFalse(false); this.parentElement.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);">
+              ✗ FALSCH
+            </button>
+          </div>
+          
+          <div id="quiz-feedback" class="quiz-feedback" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- Slide 10: Zusammenfassung -->
+      <div class="slide">
+        <h2>🎓 Kapitel-Zusammenfassung</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+          <div style="background: rgba(255,0,255,0.1); border: 4px solid var(--accent-magenta); padding: 1.5rem;">
+            <h3 style="color: var(--accent-magenta); margin-bottom: 1rem;">static</h3>
+            <ul>
+              <li>Gehört zur Klasse</li>
+              <li>Geteilt von allen Instanzen</li>
+              <li>Zugriff: <code>Klasse.Member</code></li>
+            </ul>
+          </div>
+          
+          <div style="background: rgba(0,255,255,0.1); border: 4px solid var(--accent-cyan); padding: 1.5rem;">
+            <h3 style="color: var(--accent-cyan); margin-bottom: 1rem;">this</h3>
+            <ul>
+              <li>Aktuelle Instanz</li>
+              <li>Unterscheidung bei Namenskonflikten</li>
+              <li>Method Chaining möglich</li>
+            </ul>
+          </div>
+          
+          <div style="background: rgba(255,255,0,0.1); border: 4px solid var(--accent-yellow); padding: 1.5rem;">
+            <h3 style="color: var(--accent-yellow); margin-bottom: 1rem;">base</h3>
+            <ul>
+              <li>Zugriff auf Basisklasse</li>
+              <li>Konstruktor-Verkettung</li>
+              <li>Überschriebene Methoden aufrufen</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-block">
+<span class="comment">// Zusammenfassung in einem Beispiel:</span>
+<span class="keyword">public class</span> <span class="type">Beispiel</span> : <span class="type">Basis</span>
+{
+    <span class="keyword">private static int</span> zähler = <span class="string">0</span>; <span class="comment">// static</span>
+    <span class="keyword">private string</span> name;
+    
+    <span class="keyword">public</span> <span class="method">Beispiel</span>(<span class="keyword">string</span> name) : <span class="keyword">base</span>() <span class="comment">// base</span>
+    {
+        <span class="keyword">this</span>.name = name; <span class="comment">// this</span>
+        zähler++;
+    }
+}
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nav-container">
+      <button class="nav-btn prev" onclick="prevSlide()">← Zurück</button>
+      <button class="nav-btn next" onclick="nextSlide()">Weiter →</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    const totalSlides = document.querySelectorAll('.slide').length;
+    
+    function setupChapter() {
+      currentSlide = 0;
+      initSlideNavigation(totalSlides);
+      init();
+    }
+
+    const originalNextSlide = nextSlide;
+    nextSlide = function() {
+      const slides = document.querySelectorAll('.slide').length;
+      if (currentSlide < slides - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+        addPoints(5, 'Slide abgeschlossen');
+      } else {
+        completeChapter(4);
+        goToChapter('kapitel5.html');
+      }
+    };
+
+    setupChapter();
+  </script>
+</body>
+</html>

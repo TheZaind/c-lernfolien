@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapitel 5: Vererbung & Polymorphie</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <div class="stats" id="stats"></div>
+      <button class="header-btn" onclick="goToIndex()">← Zurück zum Index</button>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progress"></div>
+      <div class="progress-text" id="progress-text"></div>
+    </div>
+
+    <div class="slide-container">
+      
+      <!-- Slide 1 -->
+      <div class="slide active">
+        <h2>👨‍👩‍👧 Vererbung & Polymorphie</h2>
+        <p>Die mächtigsten Konzepte der OOP: Vererbung ermöglicht Wiederverwendung, Polymorphie ermöglicht Flexibilität!</p>
+        
+        <h3>Was dich erwartet:</h3>
+        <ul>
+          <li>Vererbung verstehen und anwenden</li>
+          <li>virtual und override Keywords</li>
+          <li>abstract - Abstrakte Klassen</li>
+          <li>sealed - Vererbung verhindern</li>
+          <li>Polymorphie in Aktion</li>
+        </ul>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide">
+        <h2>Was ist Vererbung?</h2>
+        <p><strong>Vererbung</strong> erlaubt es, eine neue Klasse basierend auf einer existierenden Klasse zu erstellen.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+          <div style="border: 4px solid var(--accent-cyan); padding: 1.5rem;">
+            <h3 style="color: var(--accent-cyan);">Basisklasse</h3>
+            <p>(Parent, Superclass)</p>
+            <ul>
+              <li>Allgemeine Eigenschaften</li>
+              <li>Gemeinsames Verhalten</li>
+            </ul>
+          </div>
+          <div style="border: 4px solid var(--accent-magenta); padding: 1.5rem;">
+            <h3 style="color: var(--accent-magenta);">Abgeleitete Klasse</h3>
+            <p>(Child, Subclass)</p>
+            <ul>
+              <li>Erbt alles von Basis</li>
+              <li>Kann erweitern & überschreiben</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-block">
+<span class="comment">// Basisklasse</span>
+<span class="keyword">public class</span> <span class="type">Tier</span>
+{
+    <span class="keyword">public string</span> Name { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public int</span> Alter { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    
+    <span class="keyword">public void</span> <span class="method">Atmen</span>()
+    {
+        Console.WriteLine(<span class="string">"*atmet*"</span>);
+    }
+}
+
+<span class="comment">// Abgeleitete Klasse - erbt von Tier</span>
+<span class="keyword">public class</span> <span class="type">Hund</span> : <span class="type">Tier</span>
+{
+    <span class="keyword">public void</span> <span class="method">Bellen</span>()
+    {
+        Console.WriteLine(<span class="string">"Wuff!"</span>);
+    }
+}
+        </div>
+      </div>
+
+      <!-- Slide 3: Demo -->
+      <div class="slide">
+        <h2>Demo: Vererbungs-Hierarchie</h2>
+        
+        <div class="demo-container">
+          <h4>🌳 Visualisiere die Vererbungsstruktur</h4>
+          
+          <canvas id="inheritanceCanvas" class="demo-canvas"></canvas>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="showInheritance()">🌳 Hierarchie anzeigen</button>
+          </div>
+          
+          <div class="demo-output" id="inheritanceOutput">
+            Klicke auf "Hierarchie anzeigen"...
+          </div>
+        </div>
+
+        <script>
+          const inhCanvas = document.getElementById('inheritanceCanvas');
+          const inhCtx = inhCanvas ? inhCanvas.getContext('2d') : null;
+          
+          if (inhCanvas) {
+            inhCanvas.width = inhCanvas.offsetWidth;
+            inhCanvas.height = 300;
+          }
+
+          function showInheritance() {
+            if (!inhCtx) return;
+            inhCtx.clearRect(0, 0, inhCanvas.width, inhCanvas.height);
+            
+            // Tier (Base)
+            inhCtx.fillStyle = '#00ffff';
+            inhCtx.fillRect(inhCanvas.width/2 - 75, 30, 150, 60);
+            inhCtx.fillStyle = '#0a0a0a';
+            inhCtx.font = 'bold 16px Arial';
+            inhCtx.fillText('Tier', inhCanvas.width/2 - 20, 55);
+            inhCtx.font = '12px Arial';
+            inhCtx.fillText('Name, Alter', inhCanvas.width/2 - 40, 75);
+            
+            // Lines
+            inhCtx.strokeStyle = '#ffffff';
+            inhCtx.lineWidth = 3;
+            inhCtx.beginPath();
+            inhCtx.moveTo(inhCanvas.width/2, 90);
+            inhCtx.lineTo(inhCanvas.width/4, 150);
+            inhCtx.moveTo(inhCanvas.width/2, 90);
+            inhCtx.lineTo(inhCanvas.width/2, 150);
+            inhCtx.moveTo(inhCanvas.width/2, 90);
+            inhCtx.lineTo(3*inhCanvas.width/4, 150);
+            inhCtx.stroke();
+            
+            // Hund
+            inhCtx.fillStyle = '#ff00ff';
+            inhCtx.fillRect(50, 150, 120, 60);
+            inhCtx.fillStyle = '#0a0a0a';
+            inhCtx.font = 'bold 14px Arial';
+            inhCtx.fillText('Hund', 85, 175);
+            inhCtx.font = '11px Arial';
+            inhCtx.fillText('+ Bellen()', 65, 195);
+            
+            // Katze
+            inhCtx.fillStyle = '#ff00ff';
+            inhCtx.fillRect(inhCanvas.width/2 - 60, 150, 120, 60);
+            inhCtx.fillStyle = '#0a0a0a';
+            inhCtx.font = 'bold 14px Arial';
+            inhCtx.fillText('Katze', inhCanvas.width/2 - 25, 175);
+            inhCtx.font = '11px Arial';
+            inhCtx.fillText('+ Miauen()', inhCanvas.width/2 - 40, 195);
+            
+            // Vogel
+            inhCtx.fillStyle = '#ff00ff';
+            inhCtx.fillRect(inhCanvas.width - 170, 150, 120, 60);
+            inhCtx.fillStyle = '#0a0a0a';
+            inhCtx.font = 'bold 14px Arial';
+            inhCtx.fillText('Vogel', inhCanvas.width - 135, 175);
+            inhCtx.font = '11px Arial';
+            inhCtx.fillText('+ Fliegen()', inhCanvas.width - 150, 195);
+            
+            document.getElementById('inheritanceOutput').innerHTML = `
+              <strong>Vererbungs-Hierarchie:</strong><br><br>
+              🔷 <span style="color: var(--accent-cyan);">Tier</span> (Basisklasse)<br>
+              &nbsp;&nbsp;→ Alle gemeinsamen Eigenschaften<br><br>
+              🔶 <span style="color: var(--accent-magenta);">Hund, Katze, Vogel</span> (Abgeleitete Klassen)<br>
+              &nbsp;&nbsp;→ Erben von Tier + haben eigene Methoden
+            `;
+            
+            addPoints(7, 'Vererbung verstanden!');
+          }
+        </script>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="slide">
+        <h2>virtual & override</h2>
+        <p><code>virtual</code> markiert Methoden als <strong>überschreibbar</strong>. <code>override</code> überschreibt sie in abgeleiteten Klassen.</p>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Tier</span>
+{
+    <span class="comment">// virtual = kann überschrieben werden</span>
+    <span class="keyword">public virtual void</span> <span class="method">MacheGeräusch</span>()
+    {
+        Console.WriteLine(<span class="string">"..."</span>);
+    }
+}
+
+<span class="keyword">public class</span> <span class="type">Hund</span> : <span class="type">Tier</span>
+{
+    <span class="comment">// override = überschreibt Basis-Methode</span>
+    <span class="keyword">public override void</span> <span class="method">MacheGeräusch</span>()
+    {
+        Console.WriteLine(<span class="string">"Wuff! 🐕"</span>);
+    }
+}
+
+<span class="keyword">public class</span> <span class="type">Katze</span> : <span class="type">Tier</span>
+{
+    <span class="keyword">public override void</span> <span class="method">MacheGeräusch</span>()
+    {
+        Console.WriteLine(<span class="string">"Miau! 🐱"</span>);
+    }
+}
+        </div>
+
+        <p>💡 Ohne <code>virtual</code> kann eine Methode nicht überschrieben werden!</p>
+      </div>
+
+      <!-- Slide 5: Quiz -->
+      <div class="slide">
+        <h2>Quiz: override</h2>
+        
+        <div class="quiz-container">
+          <h3>❓ Frage</h3>
+          <p class="quiz-question">Was passiert, wenn man eine Methode mit <code>override</code> überschreibt?</p>
+          
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Die Basis-Methode wird gelöscht
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, true)" data-correct="true">
+              Die abgeleitete Klasse verwendet ihre eigene Implementierung
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Beide Methoden werden gleichzeitig aufgerufen
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Ein Compiler-Fehler tritt auf
+            </div>
+          </div>
+          
+          <div id="quiz-feedback" class="quiz-feedback" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- Slide 6 -->
+      <div class="slide">
+        <h2>Polymorphie</h2>
+        <p><strong>Polymorphie</strong> bedeutet "Vielgestaltigkeit" - ein Objekt kann in verschiedenen Formen verwendet werden!</p>
+
+        <div class="code-block">
+<span class="comment">// Polymorphie in Aktion:</span>
+<span class="type">Tier</span>[] tiere = <span class="keyword">new</span> <span class="type">Tier</span>[<span class="string">3</span>];
+tiere[<span class="string">0</span>] = <span class="keyword">new</span> <span class="type">Hund</span>();   <span class="comment">// Hund als Tier!</span>
+tiere[<span class="string">1</span>] = <span class="keyword">new</span> <span class="type">Katze</span>();  <span class="comment">// Katze als Tier!</span>
+tiere[<span class="string">2</span>] = <span class="keyword">new</span> <span class="type">Vogel</span>();  <span class="comment">// Vogel als Tier!</span>
+
+<span class="comment">// Jedes Tier macht sein eigenes Geräusch:</span>
+<span class="keyword">foreach</span> (<span class="type">Tier</span> tier <span class="keyword">in</span> tiere)
+{
+    tier.MacheGeräusch(); <span class="comment">// Ruft die richtige override-Methode!</span>
+}
+
+<span class="comment">// Ausgabe:</span>
+<span class="comment">// Wuff! 🐕</span>
+<span class="comment">// Miau! 🐱</span>
+<span class="comment">// Piep! 🐦</span>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(0,255,0,0.1); border: 3px solid var(--accent-green);">
+          <strong>💡 Der Vorteil:</strong> Unterschiedliche Objekte können über eine gemeinsame Schnittstelle behandelt werden!
+        </div>
+      </div>
+
+      <!-- Slide 7: Demo Polymorphie -->
+      <div class="slide">
+        <h2>Demo: Polymorphie erleben</h2>
+        
+        <div class="demo-container">
+          <h4>🎭 Polymorphie-Simulation</h4>
+          <p>Alle Tiere werden als <code>Tier</code> behandelt, aber jedes verhält sich anders:</p>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="demonstrierePolymorphie()">▶️ Alle Tiere rufen lassen</button>
+          </div>
+          
+          <div class="demo-output" id="polyOutput" style="min-height: 150px;">
+            Klicke auf "Alle Tiere rufen lassen"...
+          </div>
+        </div>
+
+        <script>
+          function demonstrierePolymorphie() {
+            const output = document.getElementById('polyOutput');
+            let log = '<strong>Polymorphie in Aktion:</strong><br><br>';
+            
+            const tiere = [
+              { type: 'Hund', sound: 'Wuff! 🐕', color: '#ff00ff' },
+              { type: 'Katze', sound: 'Miau! 🐱', color: '#00ffff' },
+              { type: 'Vogel', sound: 'Piep! 🐦', color: '#ffff00' }
+            ];
+            
+            let delay = 0;
+            tiere.forEach((tier, i) => {
+              setTimeout(() => {
+                log += `<div style="margin: 0.5rem 0; padding: 0.8rem; background: rgba(0,255,255,0.1); border-left: 4px solid ${tier.color};">`;
+                log += `<strong>${tier.type}</strong>.MacheGeräusch() → <span style="color: ${tier.color}; font-size: 1.2rem;">${tier.sound}</span>`;
+                log += `</div>`;
+                output.innerHTML = log;
+                
+                if (i === tiere.length - 1) {
+                  log += '<br><div style="padding: 1rem; background: rgba(0,255,0,0.1); border: 2px solid var(--accent-green); margin-top: 1rem;">';
+                  log += '✨ Gleicher Aufruf, unterschiedliches Verhalten!<br>';
+                  log += 'Das ist <strong>Polymorphie</strong>!';
+                  log += '</div>';
+                  output.innerHTML = log;
+                  addPoints(10, 'Polymorphie gemeistert!');
+                }
+              }, delay);
+              delay += 800;
+            });
+          }
+        </script>
+      </div>
+
+      <!-- Slide 8 -->
+      <div class="slide">
+        <h2>abstract - Abstrakte Klassen</h2>
+        <p><code>abstract</code> Klassen können <strong>nicht instanziiert</strong> werden. Sie dienen als Basis für andere Klassen.</p>
+
+        <div class="code-block">
+<span class="keyword">public abstract class</span> <span class="type">Form</span>
+{
+    <span class="keyword">public string</span> Farbe { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    
+    <span class="comment">// Abstrakte Methode - MUSS überschrieben werden!</span>
+    <span class="keyword">public abstract double</span> <span class="method">BerechneFlache</span>();
+    
+    <span class="comment">// Konkrete Methode - kann verwendet werden</span>
+    <span class="keyword">public void</span> <span class="method">Zeichne</span>()
+    {
+        Console.WriteLine(<span class="string">$"Zeichne {Farbe} Form"</span>);
+    }
+}
+
+<span class="keyword">public class</span> <span class="type">Kreis</span> : <span class="type">Form</span>
+{
+    <span class="keyword">public double</span> Radius { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    
+    <span class="comment">// MUSS implementiert werden!</span>
+    <span class="keyword">public override double</span> <span class="method">BerechneFlache</span>()
+    {
+        <span class="keyword">return</span> Math.PI * Radius * Radius;
+    }
+}
+
+<span class="comment">// ❌ new Form() - FEHLER! Abstrakte Klassen können nicht instanziiert werden</span>
+<span class="comment">// ✅ new Kreis() - OK!</span>
+        </div>
+      </div>
+
+      <!-- Slide 9 -->
+      <div class="slide">
+        <h2>sealed - Vererbung verhindern</h2>
+        <p><code>sealed</code> verhindert, dass eine Klasse weiter vererbt wird.</p>
+
+        <div class="code-block">
+<span class="keyword">public class</span> <span class="type">Tier</span>
+{
+    <span class="keyword">public virtual void</span> <span class="method">Bewege</span>() { }
+}
+
+<span class="keyword">public sealed class</span> <span class="type">Hund</span> : <span class="type">Tier</span>
+{
+    <span class="keyword">public override void</span> <span class="method">Bewege</span>()
+    {
+        Console.WriteLine(<span class="string">"Läuft auf vier Beinen"</span>);
+    }
+}
+
+<span class="comment">// ❌ FEHLER! Von sealed Klassen kann nicht geerbt werden:</span>
+<span class="comment">// public class Schäferhund : Hund { }</span>
+        </div>
+
+        <h3>Wann sealed verwenden?</h3>
+        <ul>
+          <li>🔒 Klasse soll finale Implementierung sein</li>
+          <li>⚡ Leichte Performance-Verbesserung</li>
+          <li>🛡️ Design-Entscheidung: "Nicht zur Vererbung vorgesehen"</li>
+        </ul>
+      </div>
+
+      <!-- Slide 10: Quiz Drag&Drop -->
+      <div class="slide">
+        <h2>Quiz: Keywords zuordnen</h2>
+        
+        <div class="quiz-container">
+          <h3>🎯 Ordne die Beschreibungen zu!</h3>
+          
+          <div class="drag-drop-container">
+            <div class="drag-items">
+              <div class="drag-item" data-value="virtual">virtual</div>
+              <div class="drag-item" data-value="override">override</div>
+              <div class="drag-item" data-value="abstract">abstract</div>
+              <div class="drag-item" data-value="sealed">sealed</div>
+            </div>
+            
+            <div class="drop-zones">
+              <div class="drop-zone" data-correct="virtual">
+                Methode kann überschrieben werden
+              </div>
+              <div class="drop-zone" data-correct="override">
+                Überschreibt Basis-Methode
+              </div>
+              <div class="drop-zone" data-correct="abstract">
+                Klasse kann nicht instanziiert werden
+              </div>
+              <div class="drop-zone" data-correct="sealed">
+                Verhindert weitere Vererbung
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          if (typeof initDragDrop === 'function') {
+            setTimeout(() => initDragDrop(), 100);
+          }
+        </script>
+      </div>
+
+      <!-- Slide 11: Vergleich -->
+      <div class="slide">
+        <h2>🆚 Vergleich: abstract vs sealed</h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+          <div style="border: 4px solid var(--accent-cyan); padding: 1.5rem; background: rgba(0,255,255,0.05);">
+            <h3 style="color: var(--accent-cyan);">abstract</h3>
+            <ul>
+              <li>✅ <strong>MUSS</strong> vererbt werden</li>
+              <li>❌ Kann nicht instanziiert werden</li>
+              <li>🎯 Basis für andere Klassen</li>
+              <li>📝 Kann abstrakte Methoden haben</li>
+            </ul>
+            <div class="code-block" style="margin-top: 1rem; font-size: 0.9rem;">
+<span class="keyword">abstract class</span> <span class="type">Basis</span>
+{
+    <span class="keyword">abstract void</span> <span class="method">Tue</span>();
+}
+            </div>
+          </div>
+          
+          <div style="border: 4px solid var(--accent-red); padding: 1.5rem; background: rgba(255,0,85,0.05);">
+            <h3 style="color: var(--accent-red);">sealed</h3>
+            <ul>
+              <li>❌ <strong>KANN NICHT</strong> vererbt werden</li>
+              <li>✅ Kann instanziiert werden</li>
+              <li>🔒 Finale Implementierung</li>
+              <li>⛔ Vererbungskette endet hier</li>
+            </ul>
+            <div class="code-block" style="margin-top: 1rem; font-size: 0.9rem;">
+<span class="keyword">sealed class</span> <span class="type">Final</span>
+{
+    <span class="keyword">void</span> <span class="method">Tue</span>() { }
+}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 12: Zusammenfassung -->
+      <div class="slide">
+        <h2>🎓 Kapitel-Zusammenfassung</h2>
+        
+        <div style="background: linear-gradient(135deg, rgba(0,255,255,0.1), rgba(255,0,255,0.1)); border: 4px solid var(--accent-yellow); padding: 2rem; margin: 2rem 0;">
+          <h3 style="color: var(--accent-yellow); margin-bottom: 1.5rem;">Die 5 Säulen der Vererbung:</h3>
+          
+          <div style="display: grid; gap: 1rem;">
+            <div style="padding: 1rem; background: rgba(0,0,0,0.3); border-left: 4px solid var(--accent-cyan);">
+              <strong>1. Vererbung:</strong> Klassen können von anderen erben (: Basisklasse)
+            </div>
+            <div style="padding: 1rem; background: rgba(0,0,0,0.3); border-left: 4px solid var(--accent-magenta);">
+              <strong>2. virtual:</strong> Methoden als überschreibbar markieren
+            </div>
+            <div style="padding: 1rem; background: rgba(0,0,0,0.3); border-left: 4px solid var(--accent-green);">
+              <strong>3. override:</strong> Basis-Methoden in abgeleiteten Klassen überschreiben
+            </div>
+            <div style="padding: 1rem; background: rgba(0,0,0,0.3); border-left: 4px solid var(--accent-yellow);">
+              <strong>4. abstract:</strong> Klassen als Basis definieren, nicht instanziierbar
+            </div>
+            <div style="padding: 1rem; background: rgba(0,0,0,0.3); border-left: 4px solid var(--accent-red);">
+              <strong>5. sealed:</strong> Vererbung stoppen, finale Implementierung
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center; padding: 1.5rem; background: rgba(0,255,0,0.1); border: 3px solid var(--accent-green); margin-top: 2rem;">
+          <strong style="font-size: 1.3rem;">🎉 Polymorphie ist die Superkraft der OOP!</strong><br>
+          <span style="color: var(--text-secondary);">Gleiche Schnittstelle, unterschiedliches Verhalten.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nav-container">
+      <button class="nav-btn prev" onclick="prevSlide()">← Zurück</button>
+      <button class="nav-btn next" onclick="nextSlide()">Weiter →</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    const totalSlides = document.querySelectorAll('.slide').length;
+    
+    function setupChapter() {
+      currentSlide = 0;
+      initSlideNavigation(totalSlides);
+      init();
+    }
+
+    const originalNextSlide = nextSlide;
+    nextSlide = function() {
+      const slides = document.querySelectorAll('.slide').length;
+      if (currentSlide < slides - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+        addPoints(5, 'Slide abgeschlossen');
+      } else {
+        completeChapter(5);
+        goToChapter('kapitel6.html');
+      }
+    };
+
+    setupChapter();
+  </script>
+</body>
+</html>

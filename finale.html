@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finale - C# OOP Meisterklasse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="finale-container">
+    
+    <!-- Congratulations Header -->
+    <div class="finale-header">
+      <h1>🏆 GRATULATION! 🏆</h1>
+      <p style="font-size: 1.5rem; margin-top: 1rem;">Du hast die C# OOP Meisterklasse abgeschlossen!</p>
+      <div style="margin-top: 2rem; font-size: 3rem;">
+        🎉 🎓 ✨ 💪 🚀
+      </div>
+    </div>
+
+    <!-- Stats Summary -->
+    <div class="finale-stats">
+      <div class="finale-stat">
+        <div class="finale-stat-label">Gesamtpunkte</div>
+        <div class="finale-stat-value" id="final-points">0</div>
+      </div>
+      
+      <div class="finale-stat">
+        <div class="finale-stat-label">Kapitel abgeschlossen</div>
+        <div class="finale-stat-value" id="final-chapters">0/6</div>
+      </div>
+      
+      <div class="finale-stat">
+        <div class="finale-stat-label">Achievements</div>
+        <div class="finale-stat-value" id="final-achievements">0/15</div>
+      </div>
+      
+      <div class="finale-stat">
+        <div class="finale-stat-label">Quiz-Genauigkeit</div>
+        <div class="finale-stat-value" id="final-accuracy">0%</div>
+      </div>
+    </div>
+
+    <!-- Achievements -->
+    <div style="margin: 3rem 0;">
+      <h2 style="text-align: center; font-size: 2.5rem; color: var(--accent-yellow); margin-bottom: 2rem;">
+        🏅 Deine Achievements
+      </h2>
+      
+      <div class="achievements-grid" id="achievements-grid">
+        <!-- Achievements werden dynamisch geladen -->
+      </div>
+    </div>
+
+    <!-- Learning Summary -->
+    <div style="background: var(--bg-secondary); border: 6px solid var(--accent-cyan); padding: 3rem; margin: 3rem 0;">
+      <h2 style="color: var(--accent-cyan); text-align: center; margin-bottom: 2rem; font-size: 2rem;">
+        📚 Was du gelernt hast
+      </h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        <div style="background: rgba(0,255,255,0.05); border-left: 5px solid var(--accent-cyan); padding: 1.5rem;">
+          <h3 style="color: var(--accent-cyan); margin-bottom: 1rem;">Kapitel 1-2</h3>
+          <ul style="list-style: none; padding: 0;">
+            <li>✓ Klassen und Objekte</li>
+            <li>✓ Attribute und Eigenschaften</li>
+            <li>✓ Methoden und Konstruktoren</li>
+            <li>✓ Destruktoren</li>
+          </ul>
+        </div>
+        
+        <div style="background: rgba(255,0,255,0.05); border-left: 5px solid var(--accent-magenta); padding: 1.5rem;">
+          <h3 style="color: var(--accent-magenta); margin-bottom: 1rem;">Kapitel 3-4</h3>
+          <ul style="list-style: none; padding: 0;">
+            <li>✓ Zugriffsmodifier</li>
+            <li>✓ Kapselung</li>
+            <li>✓ Properties (get/set)</li>
+            <li>✓ static, this, base</li>
+          </ul>
+        </div>
+        
+        <div style="background: rgba(255,255,0,0.05); border-left: 5px solid var(--accent-yellow); padding: 1.5rem;">
+          <h3 style="color: var(--accent-yellow); margin-bottom: 1rem;">Kapitel 5-6</h3>
+          <ul style="list-style: none; padding: 0;">
+            <li>✓ Vererbung</li>
+            <li>✓ Polymorphie</li>
+            <li>✓ abstract, virtual, override, sealed</li>
+            <li>✓ Interfaces</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Performance Feedback -->
+    <div id="performance-feedback" style="margin: 3rem 0;">
+      <!-- Wird dynamisch gefüllt -->
+    </div>
+
+    <!-- Actions -->
+    <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin: 3rem 0;">
+      <button class="start-btn" onclick="goToIndex()" style="font-size: 1.3rem; padding: 1.5rem 3rem;">
+        📖 Zurück zur Übersicht
+      </button>
+      
+      <button class="start-btn" onclick="resetAndRestart()" style="font-size: 1.3rem; padding: 1.5rem 3rem; background: var(--accent-magenta); border-color: var(--accent-magenta);">
+        🔄 Neu starten
+      </button>
+      
+      <button class="start-btn" onclick="shareResults()" style="font-size: 1.3rem; padding: 1.5rem 3rem; background: var(--accent-green); border-color: var(--accent-green);">
+        📤 Ergebnisse teilen
+      </button>
+    </div>
+
+    <!-- Certificate -->
+    <div id="certificate" style="background: linear-gradient(135deg, rgba(0,255,255,0.1), rgba(255,0,255,0.1)); border: 8px solid var(--accent-yellow); padding: 3rem; margin: 3rem 0; text-align: center;">
+      <h2 style="font-size: 2.5rem; color: var(--accent-yellow); margin-bottom: 1rem;">
+        🎓 Zertifikat
+      </h2>
+      <p style="font-size: 1.3rem; margin: 1.5rem 0;">
+        Hiermit wird bestätigt, dass
+      </p>
+      <p style="font-size: 2rem; font-weight: bold; color: var(--accent-cyan); margin: 1.5rem 0;">
+        DU
+      </p>
+      <p style="font-size: 1.3rem; margin: 1.5rem 0;">
+        die <strong>C# OOP Meisterklasse</strong> erfolgreich abgeschlossen hat
+      </p>
+      <p style="font-size: 1.1rem; color: var(--text-secondary); margin-top: 2rem;">
+        Datum: <span id="completion-date"></span>
+      </p>
+      <div style="margin-top: 2rem; font-size: 3rem;">
+        ⭐ 🏆 ⭐
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    // Initialize finale page
+    function initFinale() {
+      loadState();
+      displayStats();
+      displayAchievements();
+      displayPerformanceFeedback();
+      setCompletionDate();
+      
+      // Special finale bonus
+      if (completedChapters.length === 6 && !hasAchievement('all_chapters')) {
+        setTimeout(() => {
+          unlockAchievement('all_chapters');
+        }, 1000);
+      }
+    }
+
+    function displayStats() {
+      document.getElementById('final-points').textContent = points;
+      document.getElementById('final-chapters').textContent = `${completedChapters.length}/6`;
+      document.getElementById('final-achievements').textContent = 
+        `${achievements.length}/${Object.keys(ACHIEVEMENTS).length}`;
+      
+      if (totalQuizzes > 0) {
+        const accuracy = Math.round((correctAnswers / totalQuizzes) * 100);
+        document.getElementById('final-accuracy').textContent = `${accuracy}%`;
+      } else {
+        document.getElementById('final-accuracy').textContent = 'N/A';
+      }
+    }
+
+    function displayAchievements() {
+      const grid = document.getElementById('achievements-grid');
+      grid.innerHTML = '';
+      
+      Object.keys(ACHIEVEMENTS).forEach(key => {
+        const achievement = ACHIEVEMENTS[key];
+        const unlocked = achievements.includes(key);
+        
+        const card = document.createElement('div');
+        card.className = `achievement-card ${unlocked ? 'unlocked' : 'locked'}`;
+        card.innerHTML = `
+          <div class="achievement-icon">${unlocked ? achievement.name.split(' ')[0] : '🔒'}</div>
+          <div class="achievement-name">${unlocked ? achievement.name.substring(2) : '???'}</div>
+          <div class="achievement-desc">${unlocked ? achievement.desc : 'Noch nicht freigeschaltet'}</div>
+          ${unlocked ? `<div style="color: var(--accent-yellow); margin-top: 0.5rem; font-weight: bold;">+${achievement.points} Punkte</div>` : ''}
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function displayPerformanceFeedback() {
+      const feedback = document.getElementById('performance-feedback');
+      const accuracy = totalQuizzes > 0 ? (correctAnswers / totalQuizzes) * 100 : 0;
+      const achievementPercent = (achievements.length / Object.keys(ACHIEVEMENTS).length) * 100;
+      
+      let rating = '';
+      let message = '';
+      let color = '';
+      
+      if (completedChapters.length === 6 && accuracy >= 90 && achievementPercent >= 80) {
+        rating = '🌟 MEISTER';
+        message = 'Außergewöhnlich! Du hast OOP wirklich gemeistert!';
+        color = 'var(--accent-yellow)';
+      } else if (completedChapters.length === 6 && accuracy >= 75) {
+        rating = '⭐ EXPERTE';
+        message = 'Exzellente Leistung! Du beherrschst die Grundlagen sehr gut.';
+        color = 'var(--accent-cyan)';
+      } else if (completedChapters.length >= 4) {
+        rating = '👍 FORTGESCHRITTEN';
+        message = 'Gute Arbeit! Du hast die wichtigsten Konzepte verstanden.';
+        color = 'var(--accent-magenta)';
+      } else {
+        rating = '📚 LERNEND';
+        message = 'Weiter so! Jeder Schritt bringt dich näher zum Ziel.';
+        color = 'var(--accent-green)';
+      }
+      
+      feedback.innerHTML = `
+        <div style="background: var(--bg-secondary); border: 6px solid ${color}; padding: 2rem; text-align: center;">
+          <h2 style="color: ${color}; font-size: 2.5rem; margin-bottom: 1rem;">${rating}</h2>
+          <p style="font-size: 1.3rem; margin-bottom: 2rem;">${message}</p>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem;">
+            <div style="padding: 1rem; background: rgba(0,255,255,0.1); border: 2px solid var(--accent-cyan);">
+              <strong>Vollständigkeit</strong><br>
+              ${Math.round((completedChapters.length / 6) * 100)}%
+            </div>
+            <div style="padding: 1rem; background: rgba(255,0,255,0.1); border: 2px solid var(--accent-magenta);">
+              <strong>Genauigkeit</strong><br>
+              ${Math.round(accuracy)}%
+            </div>
+            <div style="padding: 1rem; background: rgba(255,255,0,0.1); border: 2px solid var(--accent-yellow);">
+              <strong>Achievements</strong><br>
+              ${Math.round(achievementPercent)}%
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setCompletionDate() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('de-DE', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      document.getElementById('completion-date').textContent = dateStr;
+    }
+
+    function resetAndRestart() {
+      if (confirm('Möchtest du wirklich deinen gesamten Fortschritt löschen und neu starten?')) {
+        clearState();
+        window.location.href = 'index.html';
+      }
+    }
+
+    function shareResults() {
+      const text = `🎓 Ich habe die C# OOP Meisterklasse abgeschlossen!
+      
+📊 Meine Statistiken:
+⭐ ${points} Punkte
+📚 ${completedChapters.length}/6 Kapitel
+🏆 ${achievements.length}/${Object.keys(ACHIEVEMENTS).length} Achievements
+${totalQuizzes > 0 ? `🎯 ${Math.round((correctAnswers / totalQuizzes) * 100)}% Quiz-Genauigkeit` : ''}
+
+#CSharp #OOP #Lernen #Programmierung`;
+
+      // Copy to clipboard
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert('📋 Ergebnisse in Zwischenablage kopiert!\n\nDu kannst sie jetzt teilen. 🎉');
+        }).catch(() => {
+          alert(text);
+        });
+      } else {
+        alert(text);
+      }
+    }
+
+    // Confetti effect
+    function createConfetti() {
+      const colors = ['#00ffff', '#ff00ff', '#ffff00', '#00ff00', '#ff0055'];
+      const confettiCount = 50;
+      
+      for (let i = 0; i < confettiCount; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.style.cssText = `
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: ${colors[Math.floor(Math.random() * colors.length)]};
+            top: -10px;
+            left: ${Math.random() * 100}vw;
+            animation: fall ${2 + Math.random() * 3}s linear;
+            z-index: 10000;
+          `;
+          document.body.appendChild(confetti);
+          
+          setTimeout(() => confetti.remove(), 5000);
+        }, i * 50);
+      }
+    }
+
+    // Add animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fall {
+        to {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Run on load
+    initFinale();
+    
+    // Confetti celebration
+    setTimeout(() => createConfetti(), 500);
+    setTimeout(() => createConfetti(), 2000);
+  </script>
+</body>
+</html>

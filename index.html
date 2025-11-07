@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C# OOP Lerntool - Grundlagen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="index-container">
+    <!-- Header -->
+    <header class="index-header">
+      <h1>C# OOP Meisterklasse</h1>
+      <p class="subtitle">Objektorientierte Programmierung interaktiv lernen</p>
+      <div class="index-stats">
+        <div class="stat-box">
+          <div class="stat-label">Dein Fortschritt</div>
+          <div class="stat-value" id="chapter-progress">0/6</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Gesamtpunkte</div>
+          <div class="stat-value" id="total-points">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Achievements</div>
+          <div class="stat-value" id="achievement-count">0/15</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chapter Grid -->
+    <div class="chapter-grid">
+      <!-- Kapitel 1 -->
+      <div class="chapter-card" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>Klassen & Objekte</h2>
+        <p>Lerne die fundamentalen Bausteine der OOP kennen: Klassen als Blaupausen und Objekte als konkrete Instanzen. Verstehe Attribute und wie Daten in Objekten gespeichert werden.</p>
+        <div class="chapter-meta">
+          <span>📊 10 Slides</span>
+          <span>🎮 3 Quizzes</span>
+          <span>⏱️ ~8 Min</span>
+        </div>
+        <button class="start-btn" onclick="startChapter('kapitel1.html')">
+          Start →
+        </button>
+      </div>
+
+      <!-- Kapitel 2 -->
+      <div class="chapter-card" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>Methoden & Konstruktoren</h2>
+        <p>Entdecke, wie Objekte Verhalten durch Methoden erhalten. Lerne Konstruktoren kennen und wie sie Objekte initialisieren. Verstehe Destruktoren und ihre Rolle.</p>
+        <div class="chapter-meta">
+          <span>📊 12 Slides</span>
+          <span>🎮 3 Quizzes</span>
+          <span>⏱️ ~10 Min</span>
+        </div>
+        <button class="start-btn" onclick="startChapter('kapitel2.html')">
+          Start →
+        </button>
+      </div>
+
+      <!-- Kapitel 3 -->
+      <div class="chapter-card" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>Zugriffskontrolle</h2>
+        <p>Meistere die Zugriffsmodifier: public, private, protected und internal. Lerne Kapselung und Properties (get/set) für sicheren Datenzugriff kennen.</p>
+        <div class="chapter-meta">
+          <span>📊 10 Slides</span>
+          <span>🎮 3 Quizzes</span>
+          <span>⏱️ ~9 Min</span>
+        </div>
+        <button class="start-btn" onclick="startChapter('kapitel3.html')">
+          Start →
+        </button>
+      </div>
+
+      <!-- Kapitel 4 -->
+      <div class="chapter-card" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>Statische Mitglieder</h2>
+        <p>Verstehe statische Member und ihre Verwendung. Lerne die Keywords 'this' und 'base' kennen und wann du sie einsetzt.</p>
+        <div class="chapter-meta">
+          <span>📊 8 Slides</span>
+          <span>🎮 2 Quizzes</span>
+          <span>⏱️ ~7 Min</span>
+        </div>
+        <button class="start-btn" onclick="startChapter('kapitel4.html')">
+          Start →
+        </button>
+      </div>
+
+      <!-- Kapitel 5 -->
+      <div class="chapter-card" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>Vererbung & Polymorphie</h2>
+        <p>Tauche ein in die Welt der Vererbung! Lerne override, virtual, abstract und sealed kennen. Verstehe Polymorphie und wie sie Code flexibel macht.</p>
+        <div class="chapter-meta">
+          <span>📊 12 Slides</span>
+          <span>🎮 3 Quizzes</span>
+          <span>⏱️ ~11 Min</span>
+        </div>
+        <button class="start-btn" onclick="startChapter('kapitel5.html')">
+          Start →
+        </button>
+      </div>
+
+      <!-- Kapitel 6 -->
+      <div class="chapter-card" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>Interfaces & Abstraktion</h2>
+        <p>Meistere Interfaces und abstrakte Klassen. Verstehe den Unterschied und wann du welches Konzept verwendest. Lerne Design by Contract kennen.</p>
+        <div class="chapter-meta">
+          <span>📊 10 Slides</span>
+          <span>🎮 3 Quizzes</span>
+          <span>⏱️ ~9 Min</span>
+        </div>
+        <button class="start-btn" onclick="startChapter('kapitel6.html')">
+          Start →
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <div style="text-align: center; margin-top: 3rem; padding: 2rem;">
+      <button class="header-btn" onclick="viewFinale()" style="margin-right: 1rem;">
+        🏆 Achievements anzeigen
+      </button>
+      <button class="header-btn" onclick="resetProgress()" style="border-color: #ff0055; color: #ff0055;">
+        🔄 Fortschritt zurücksetzen
+      </button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    // Initialize index page
+    function initIndex() {
+      loadState();
+      updateIndexStats();
+      highlightCompletedChapters();
+    }
+
+    function updateIndexStats() {
+      document.getElementById('chapter-progress').textContent = 
+        `${completedChapters.length}/6`;
+      document.getElementById('total-points').textContent = points;
+      document.getElementById('achievement-count').textContent = 
+        `${achievements.length}/${Object.keys(ACHIEVEMENTS).length}`;
+    }
+
+    function highlightCompletedChapters() {
+      completedChapters.forEach(chapterNum => {
+        const card = document.getElementById(`chapter-${chapterNum}`);
+        if (card) {
+          card.classList.add('completed');
+        }
+      });
+    }
+
+    function startChapter(file) {
+      saveState();
+      window.location.href = file;
+    }
+
+    function viewFinale() {
+      saveState();
+      window.location.href = 'finale.html';
+    }
+
+    function resetProgress() {
+      if (confirm('Möchtest du wirklich deinen gesamten Fortschritt zurücksetzen?')) {
+        clearState();
+        location.reload();
+      }
+    }
+
+    // Run on load
+    initIndex();
+  </script>
+</body>
+</html>

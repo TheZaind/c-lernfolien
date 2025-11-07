@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapitel 6: Interfaces & Abstraktion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <div class="stats" id="stats"></div>
+      <button class="header-btn" onclick="goToIndex()">← Zurück zum Index</button>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progress"></div>
+      <div class="progress-text" id="progress-text"></div>
+    </div>
+
+    <div class="slide-container">
+      
+      <!-- Slide 1 -->
+      <div class="slide active">
+        <h2>🔌 Interfaces & Abstraktion</h2>
+        <p>Das letzte Kapitel! Lerne die Kunst der Abstraktion durch Interfaces kennen.</p>
+        
+        <h3>Finale Themen:</h3>
+        <ul>
+          <li>Was sind Interfaces?</li>
+          <li>Interface vs. Abstrakte Klasse</li>
+          <li>Interfaces implementieren</li>
+          <li>Mehrfach-Implementierung</li>
+          <li>Design by Contract</li>
+        </ul>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide">
+        <h2>Was ist ein Interface?</h2>
+        <p>Ein <strong>Interface</strong> ist ein <strong>Vertrag</strong> - es definiert, WAS eine Klasse tun muss, aber nicht WIE.</p>
+
+        <div class="code-block">
+<span class="comment">// Interface - nur Signaturen, keine Implementierung!</span>
+<span class="keyword">public interface</span> <span class="type">IFliegbar</span>
+{
+    <span class="keyword">void</span> <span class="method">Fliege</span>();
+    <span class="keyword">void</span> <span class="method">Lande</span>();
+    <span class="keyword">double</span> Flughöhe { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+}
+
+<span class="comment">// Klasse implementiert Interface</span>
+<span class="keyword">public class</span> <span class="type">Vogel</span> : <span class="type">IFliegbar</span>
+{
+    <span class="keyword">public double</span> Flughöhe { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    
+    <span class="keyword">public void</span> <span class="method">Fliege</span>()
+    {
+        Console.WriteLine(<span class="string">"Vogel fliegt! 🐦"</span>);
+    }
+    
+    <span class="keyword">public void</span> <span class="method">Lande</span>()
+    {
+        Console.WriteLine(<span class="string">"Vogel landet!"</span>);
+    }
+}
+        </div>
+
+        <p>💡 Interface-Namen beginnen konventionell mit <strong>I</strong> (z.B. IFliegbar, IDisposable)</p>
+      </div>
+
+      <!-- Slide 3: Demo -->
+      <div class="slide">
+        <h2>Demo: Interfaces in Aktion</h2>
+        
+        <div class="demo-container">
+          <h4>✈️ Alles was fliegen kann!</h4>
+          <p>Verschiedene Klassen, gleiches Interface:</p>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="fliegen('Vogel')">🐦 Vogel.Fliege()</button>
+            <button class="demo-btn" onclick="fliegen('Flugzeug')">✈️ Flugzeug.Fliege()</button>
+            <button class="demo-btn" onclick="fliegen('Drohne')">🚁 Drohne.Fliege()</button>
+            <button class="demo-btn" onclick="alleFliegen()">🌟 Alle fliegen lassen</button>
+          </div>
+          
+          <div class="demo-output" id="flugOutput">
+            Klicke auf eine Flugmethode...
+          </div>
+        </div>
+
+        <script>
+          function fliegen(typ) {
+            const output = document.getElementById('flugOutput');
+            const arten = {
+              'Vogel': { icon: '🐦', text: 'Vogel schlägt mit Flügeln und fliegt!', color: '#00ffff' },
+              'Flugzeug': { icon: '✈️', text: 'Turbinen starten, Flugzeug hebt ab!', color: '#ff00ff' },
+              'Drohne': { icon: '🚁', text: 'Rotoren drehen, Drohne schwebt!', color: '#ffff00' }
+            };
+            
+            const art = arten[typ];
+            output.innerHTML = `
+              <div style="padding: 1.5rem; background: rgba(0,255,255,0.1); border-left: 5px solid ${art.color};">
+                <strong style="color: ${art.color}; font-size: 1.5rem;">${art.icon} ${typ}</strong><br><br>
+                ${typ}.Fliege() aufgerufen:<br>
+                <span style="color: var(--accent-green); font-size: 1.1rem;">"${art.text}"</span><br><br>
+                <em>Alle implementieren IFliegbar, aber jeder fliegt anders!</em>
+              </div>
+            `;
+            addPoints(4);
+          }
+
+          function alleFliegen() {
+            const output = document.getElementById('flugOutput');
+            let log = '<strong style="font-size: 1.2rem;">Polymorphie mit Interfaces:</strong><br><br>';
+            log += '<code>IFliegbar[] flieger = { new Vogel(), new Flugzeug(), new Drohne() };</code><br><br>';
+            
+            setTimeout(() => {
+              log += '🐦 Vogel.Fliege() → "Schlägt mit Flügeln"<br>';
+              output.innerHTML = log;
+            }, 200);
+            
+            setTimeout(() => {
+              log += '✈️ Flugzeug.Fliege() → "Turbinen starten"<br>';
+              output.innerHTML = log;
+            }, 900);
+            
+            setTimeout(() => {
+              log += '🚁 Drohne.Fliege() → "Rotoren drehen"<br><br>';
+              log += '<div style="margin-top: 1rem; padding: 1rem; background: rgba(0,255,0,0.1); border: 2px solid var(--accent-green);">';
+              log += '✨ <strong>Gleiche Schnittstelle (IFliegbar)</strong>, unterschiedliche Implementierungen!';
+              log += '</div>';
+              output.innerHTML = log;
+              addPoints(10, 'Interfaces gemeistert!');
+            }, 1600);
+          }
+        </script>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="slide">
+        <h2>Interface vs. Abstrakte Klasse</h2>
+        <p>Beide dienen der Abstraktion, haben aber unterschiedliche Einsatzgebiete:</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+          <div style="border: 4px solid var(--accent-cyan); padding: 1.5rem; background: rgba(0,255,255,0.05);">
+            <h3 style="color: var(--accent-cyan);">Interface</h3>
+            <ul>
+              <li>✅ Nur Signaturen (WAS)</li>
+              <li>✅ Mehrfach-Implementierung</li>
+              <li>❌ Keine Implementierung</li>
+              <li>❌ Keine Felder</li>
+              <li>❌ Keine Konstruktoren</li>
+            </ul>
+          </div>
+          
+          <div style="border: 4px solid var(--accent-magenta); padding: 1.5rem; background: rgba(255,0,255,0.05);">
+            <h3 style="color: var(--accent-magenta);">Abstrakte Klasse</h3>
+            <ul>
+              <li>✅ Teilweise Implementierung (WAS + WIE)</li>
+              <li>✅ Felder erlaubt</li>
+              <li>✅ Konstruktoren erlaubt</li>
+              <li>❌ Nur Einfachvererbung</li>
+              <li>✅ Kann konkrete Methoden haben</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-block">
+<span class="comment">// Interface: Nur Vertrag</span>
+<span class="keyword">interface</span> <span class="type">ISpeicherbar</span>
+{
+    <span class="keyword">void</span> <span class="method">Speichern</span>();
+}
+
+<span class="comment">// Abstrakte Klasse: Teilweise Implementierung</span>
+<span class="keyword">abstract class</span> <span class="type">Dokument</span>
+{
+    <span class="keyword">protected string</span> titel; <span class="comment">// Felder erlaubt!</span>
+    
+    <span class="keyword">public abstract void</span> <span class="method">Öffnen</span>(); <span class="comment">// Muss implementiert werden</span>
+    
+    <span class="keyword">public void</span> <span class="method">Drucken</span>() <span class="comment">// Konkrete Methode</span>
+    {
+        Console.WriteLine(<span class="string">"Drucke..."</span>);
+    }
+}
+        </div>
+      </div>
+
+      <!-- Slide 5: Quiz -->
+      <div class="slide">
+        <h2>Quiz: Interface oder abstrakte Klasse?</h2>
+        
+        <div class="quiz-container">
+          <h3>❓ Frage</h3>
+          <p class="quiz-question">Wann sollte man ein Interface verwenden?</p>
+          
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Wenn man Code wiederverwenden möchte
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, true)" data-correct="true">
+              Wenn mehrere unabhängige Klassen die gleiche Funktionalität bieten sollen
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Wenn man Felder speichern muss
+            </div>
+            <div class="quiz-option" onclick="handleMultipleChoice(this, false)">
+              Nur wenn die Klasse abstrakt ist
+            </div>
+          </div>
+          
+          <div id="quiz-feedback" class="quiz-feedback" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- Slide 6 -->
+      <div class="slide">
+        <h2>Mehrfach-Implementierung</h2>
+        <p>Eine Klasse kann <strong>mehrere Interfaces</strong> gleichzeitig implementieren (aber nur von einer Klasse erben!).</p>
+
+        <div class="code-block">
+<span class="keyword">interface</span> <span class="type">IFliegbar</span>
+{
+    <span class="keyword">void</span> <span class="method">Fliege</span>();
+}
+
+<span class="keyword">interface</span> <span class="type">ISchwimmbar</span>
+{
+    <span class="keyword">void</span> <span class="method">Schwimme</span>();
+}
+
+<span class="comment">// Ente kann BEIDES!</span>
+<span class="keyword">public class</span> <span class="type">Ente</span> : <span class="type">IFliegbar</span>, <span class="type">ISchwimmbar</span>
+{
+    <span class="keyword">public void</span> <span class="method">Fliege</span>()
+    {
+        Console.WriteLine(<span class="string">"Ente fliegt 🦆"</span>);
+    }
+    
+    <span class="keyword">public void</span> <span class="method">Schwimme</span>()
+    {
+        Console.WriteLine(<span class="string">"Ente schwimmt 🦆"</span>);
+    }
+}
+
+<span class="comment">// Verwendung:</span>
+<span class="type">Ente</span> ente = <span class="keyword">new</span> <span class="type">Ente</span>();
+ente.Fliege();    <span class="comment">// OK!</span>
+ente.Schwimme();  <span class="comment">// OK!</span>
+        </div>
+
+        <p>💡 Das ist der große Vorteil von Interfaces: <strong>Flexibilität ohne Vererbungszwang!</strong></p>
+      </div>
+
+      <!-- Slide 7: Demo Mehrfach -->
+      <div class="slide">
+        <h2>Demo: Mehrfach-Implementierung</h2>
+        
+        <div class="demo-container">
+          <h4>🦆 Die vielseitige Ente</h4>
+          <p>Eine Klasse, mehrere Fähigkeiten:</p>
+          
+          <canvas id="duckCanvas" class="demo-canvas"></canvas>
+          
+          <div class="demo-controls">
+            <button class="demo-btn" onclick="enteAktion('fliegen')">✈️ Fliegen</button>
+            <button class="demo-btn" onclick="enteAktion('schwimmen')">🏊 Schwimmen</button>
+            <button class="demo-btn" onclick="enteAktion('laufen')">🚶 Laufen</button>
+          </div>
+          
+          <div class="demo-output" id="duckOutput">
+            Wähle eine Aktion für die Ente...
+          </div>
+        </div>
+
+        <script>
+          const duckCanvas = document.getElementById('duckCanvas');
+          const duckCtx = duckCanvas ? duckCanvas.getContext('2d') : null;
+          let duckY = 150;
+          let duckX = 100;
+          
+          if (duckCanvas) {
+            duckCanvas.width = duckCanvas.offsetWidth;
+            duckCanvas.height = 300;
+            drawDuck();
+          }
+
+          function drawDuck() {
+            if (!duckCtx) return;
+            duckCtx.clearRect(0, 0, duckCanvas.width, duckCanvas.height);
+            
+            // Water
+            duckCtx.fillStyle = 'rgba(0,255,255,0.2)';
+            duckCtx.fillRect(0, 200, duckCanvas.width, 100);
+            
+            // Duck
+            duckCtx.fillStyle = '#ffff00';
+            duckCtx.beginPath();
+            duckCtx.arc(duckX, duckY, 25, 0, Math.PI * 2);
+            duckCtx.fill();
+            
+            // Beak
+            duckCtx.fillStyle = '#ff8800';
+            duckCtx.beginPath();
+            duckCtx.moveTo(duckX + 20, duckY);
+            duckCtx.lineTo(duckX + 35, duckY - 5);
+            duckCtx.lineTo(duckX + 35, duckY + 5);
+            duckCtx.fill();
+          }
+
+          function enteAktion(aktion) {
+            const output = document.getElementById('duckOutput');
+            
+            if (aktion === 'fliegen') {
+              let startY = duckY;
+              const interval = setInterval(() => {
+                duckY -= 3;
+                drawDuck();
+                if (duckY < 50) {
+                  clearInterval(interval);
+                  setTimeout(() => {
+                    const backInterval = setInterval(() => {
+                      duckY += 3;
+                      drawDuck();
+                      if (duckY >= startY) {
+                        clearInterval(backInterval);
+                      }
+                    }, 30);
+                  }, 500);
+                }
+              }, 30);
+              
+              output.innerHTML = `
+                <strong style="color: var(--accent-cyan);">IFliegbar.Fliege()</strong> wurde aufgerufen!<br><br>
+                "Ente hebt ab und fliegt! ✈️"
+              `;
+              addPoints(5);
+            } else if (aktion === 'schwimmen') {
+              duckY = 200;
+              let startX = duckX;
+              const interval = setInterval(() => {
+                duckX += 3;
+                drawDuck();
+                if (duckX > duckCanvas.width - 50) {
+                  clearInterval(interval);
+                  setTimeout(() => {
+                    const backInterval = setInterval(() => {
+                      duckX -= 3;
+                      drawDuck();
+                      if (duckX <= startX) {
+                        clearInterval(backInterval);
+                      }
+                    }, 30);
+                  }, 500);
+                }
+              }, 30);
+              
+              output.innerHTML = `
+                <strong style="color: var(--accent-blue);">ISchwimmbar.Schwimme()</strong> wurde aufgerufen!<br><br>
+                "Ente plantscht im Wasser! 🏊"
+              `;
+              addPoints(5);
+            } else if (aktion === 'laufen') {
+              duckY = 190;
+              drawDuck();
+              
+              output.innerHTML = `
+                <strong style="color: var(--accent-green);">ILaufbar.Laufe()</strong> wurde aufgerufen!<br><br>
+                "Ente watschelt am Ufer! 🚶"
+              `;
+              addPoints(5);
+            }
+          }
+        </script>
+      </div>
+
+      <!-- Slide 8 -->
+      <div class="slide">
+        <h2>Design by Contract</h2>
+        <p>Interfaces definieren einen <strong>Vertrag</strong> zwischen Klassen - ein wichtiges Design-Prinzip!</p>
+
+        <h3>Das Vertrags-Prinzip:</h3>
+        <div style="display: grid; gap: 1rem; margin: 2rem 0;">
+          <div style="padding: 1.5rem; border-left: 5px solid var(--accent-cyan); background: rgba(0,255,255,0.05);">
+            <strong>1. Interface = Vertrag</strong><br>
+            Definiert, was eine Klasse können MUSS
+          </div>
+          <div style="padding: 1.5rem; border-left: 5px solid var(--accent-magenta); background: rgba(255,0,255,0.05);">
+            <strong>2. Implementierung = Unterschrift</strong><br>
+            Klasse verpflichtet sich, den Vertrag einzuhalten
+          </div>
+          <div style="padding: 1.5rem; border-left: 5px solid var(--accent-green); background: rgba(0,255,0,0.05);">
+            <strong>3. Code = Vertrauen</strong><br>
+            Anderer Code kann sich auf das Interface verlassen
+          </div>
+        </div>
+
+        <div class="code-block">
+<span class="comment">// Repository-Pattern mit Interface</span>
+<span class="keyword">interface</span> <span class="type">IRepository</span>&lt;T&gt;
+{
+    <span class="keyword">void</span> <span class="method">Add</span>(T item);
+    T <span class="method">Get</span>(<span class="keyword">int</span> id);
+    <span class="keyword">void</span> <span class="method">Delete</span>(<span class="keyword">int</span> id);
+}
+
+<span class="comment">// Verschiedene Implementierungen möglich:</span>
+<span class="keyword">class</span> <span class="type">DatabaseRepository</span> : <span class="type">IRepository</span>&lt;User&gt; { ... }
+<span class="keyword">class</span> <span class="type">FileRepository</span> : <span class="type">IRepository</span>&lt;User&gt; { ... }
+<span class="keyword">class</span> <span class="type">MemoryRepository</span> : <span class="type">IRepository</span>&lt;User&gt; { ... }
+        </div>
+      </div>
+
+      <!-- Slide 9: Quiz Drag&Drop -->
+      <div class="slide">
+        <h2>Quiz: Konzepte zuordnen</h2>
+        
+        <div class="quiz-container">
+          <h3>🎯 Ordne die Aussagen zu!</h3>
+          
+          <div class="drag-drop-container">
+            <div class="drag-items">
+              <div class="drag-item" data-value="interface">Interface</div>
+              <div class="drag-item" data-value="abstract">Abstrakte Klasse</div>
+              <div class="drag-item" data-value="concrete">Konkrete Klasse</div>
+            </div>
+            
+            <div class="drop-zones">
+              <div class="drop-zone" data-correct="interface">
+                Mehrfach-Implementierung möglich
+              </div>
+              <div class="drop-zone" data-correct="abstract">
+                Kann teilweise implementiert sein
+              </div>
+              <div class="drop-zone" data-correct="concrete">
+                Kann direkt instanziiert werden
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          if (typeof initDragDrop === 'function') {
+            setTimeout(() => initDragDrop(), 100);
+          }
+        </script>
+      </div>
+
+      <!-- Slide 10: Finale Zusammenfassung -->
+      <div class="slide">
+        <h2>🎓 Kapitel 6 - Zusammenfassung</h2>
+        
+        <div style="background: linear-gradient(135deg, rgba(0,255,255,0.1), rgba(255,0,255,0.1), rgba(255,255,0,0.1)); border: 5px solid var(--accent-green); padding: 2rem; margin: 2rem 0;">
+          <h3 style="color: var(--accent-green); margin-bottom: 1.5rem; text-align: center;">🏆 Interfaces Masterclass</h3>
+          
+          <div style="display: grid; gap: 1rem;">
+            <div style="padding: 1rem; background: rgba(0,0,0,0.4); border-left: 4px solid var(--accent-cyan);">
+              ✅ <strong>Interface:</strong> Vertrag ohne Implementierung - nur Signaturen
+            </div>
+            <div style="padding: 1rem; background: rgba(0,0,0,0.4); border-left: 4px solid var(--accent-magenta);">
+              🔀 <strong>Mehrfach-Implementierung:</strong> Eine Klasse, viele Interfaces
+            </div>
+            <div style="padding: 1rem; background: rgba(0,0,0,0.4); border-left: 4px solid var(--accent-yellow);">
+              🆚 <strong>vs. Abstrakte Klasse:</strong> Interface für "kann", abstrakt für "ist"
+            </div>
+            <div style="padding: 1rem; background: rgba(0,0,0,0.4); border-left: 4px solid var(--accent-green);">
+              📝 <strong>Design by Contract:</strong> Interfaces definieren Erwartungen
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center; padding: 2rem; background: rgba(255,255,0,0.1); border: 4px solid var(--accent-yellow); margin-top: 2rem;">
+          <h3 style="color: var(--accent-yellow); font-size: 2rem; margin-bottom: 1rem;">🎉 Gratulation!</h3>
+          <p style="font-size: 1.2rem;">Du hast alle 6 Kapitel abgeschlossen!</p>
+          <p style="color: var(--text-secondary);">Bereit für die finale Achievements-Übersicht?</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nav-container">
+      <button class="nav-btn prev" onclick="prevSlide()">← Zurück</button>
+      <button class="nav-btn next" onclick="nextSlide()">Weiter →</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    const totalSlides = document.querySelectorAll('.slide').length;
+    
+    function setupChapter() {
+      currentSlide = 0;
+      initSlideNavigation(totalSlides);
+      init();
+    }
+
+    const originalNextSlide = nextSlide;
+    nextSlide = function() {
+      const slides = document.querySelectorAll('.slide').length;
+      if (currentSlide < slides - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+        addPoints(5, 'Slide abgeschlossen');
+      } else {
+        completeChapter(6);
+        goToFinale();
+      }
+    };
+
+    setupChapter();
+  </script>
+</body>
+</html>
